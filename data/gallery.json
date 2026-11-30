@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T07:57:47.028Z",
+  "updatedAt": "2026-11-30T08:12:27.959Z",
   "categories": [
     {
       "id": "c-3du1im2g",
@@ -40,6 +40,66 @@
     }
   ],
   "items": [
+    {
+      "id": "g-h5mvw13g",
+      "cat": "c-ofxir9a4",
+      "path": "img/gallery/202611/4b47d128-118c-42dd-9a31-34b04829ea5c.jpg",
+      "thumb": "img/gallery/202611/44906f9c-2d61-420d-8636-f372056a822e.jpg",
+      "w": 2400,
+      "h": 1800,
+      "caption": "중장년 생활케어 정리수납 집수리 심화기술 양성교육 벽면 보수 및 도색 실습(2026년 11월 30일))",
+      "date": "2026-11-30",
+      "src": "./img/gallery/202611/4b47d128-118c-42dd-9a31-34b04829ea5c.jpg",
+      "thumbSrc": "./img/gallery/202611/44906f9c-2d61-420d-8636-f372056a822e.jpg"
+    },
+    {
+      "id": "g-5cx7foit",
+      "cat": "c-ofxir9a4",
+      "path": "img/gallery/202611/f4a2ac33-5839-4ff2-8729-183d9976a4cf.jpg",
+      "thumb": "img/gallery/202611/a5360e5c-a86c-4302-84f2-5fa8f91a98ee.jpg",
+      "w": 2400,
+      "h": 1800,
+      "caption": "중장년 생활케어 정리수납 집수리 심화기술 양성교육 벽면 보수 및 도색 실습(2026년 11월 30일))",
+      "date": "2026-11-30",
+      "src": "./img/gallery/202611/f4a2ac33-5839-4ff2-8729-183d9976a4cf.jpg",
+      "thumbSrc": "./img/gallery/202611/a5360e5c-a86c-4302-84f2-5fa8f91a98ee.jpg"
+    },
+    {
+      "id": "g-emm5b4cy",
+      "cat": "c-ofxir9a4",
+      "path": "img/gallery/202611/56cbb911-084b-464f-b7db-82b58d55b6e2.jpg",
+      "thumb": "img/gallery/202611/bb96bdc9-2f74-4da7-88d1-ededc9bf8b39.jpg",
+      "w": 2400,
+      "h": 1800,
+      "caption": "중장년 생활케어 정리수납 집수리 심화기술 양성교육 벽면 보수 및 도색 실습(2026년 11월 30일))",
+      "date": "2026-11-30",
+      "src": "./img/gallery/202611/56cbb911-084b-464f-b7db-82b58d55b6e2.jpg",
+      "thumbSrc": "./img/gallery/202611/bb96bdc9-2f74-4da7-88d1-ededc9bf8b39.jpg"
+    },
+    {
+      "id": "g-1pglozgq",
+      "cat": "c-ofxir9a4",
+      "path": "img/gallery/202611/4d82886f-9260-4a0d-83ab-8fa688851906.jpg",
+      "thumb": "img/gallery/202611/99ec09ae-8bc1-47d3-b3d6-8b3d98d9b8c9.jpg",
+      "w": 2400,
+      "h": 1800,
+      "caption": "중장년 생활케어 정리수납 집수리 심화기술 양성교육 벽면 보수 및 도색 실습(2026년 11월 30일))",
+      "date": "2026-11-30",
+      "src": "./img/gallery/202611/4d82886f-9260-4a0d-83ab-8fa688851906.jpg",
+      "thumbSrc": "./img/gallery/202611/99ec09ae-8bc1-47d3-b3d6-8b3d98d9b8c9.jpg"
+    },
+    {
+      "id": "g-37m0vu0u",
+      "cat": "c-ofxir9a4",
+      "path": "img/gallery/202611/bcc0612e-28e8-4add-9561-2854901fad0e.jpg",
+      "thumb": "img/gallery/202611/5b222e00-a1e7-4e33-9528-b212b9f7a18c.jpg",
+      "w": 2400,
+      "h": 1800,
+      "caption": "중장년 생활케어 정리수납 집수리 심화기술 양성교육 벽면 보수 및 도색 실습(2026년 11월 30일))",
+      "date": "2026-11-30",
+      "src": "./img/gallery/202611/bcc0612e-28e8-4add-9561-2854901fad0e.jpg",
+      "thumbSrc": "./img/gallery/202611/5b222e00-a1e7-4e33-9528-b212b9f7a18c.jpg"
+    },
     {
       "id": "g-jnjovfbm",
       "cat": "c-ofxir9a4",
