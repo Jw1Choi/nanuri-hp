@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-17T00:59:36.903Z",
+  "updatedAt": "2026-12-01T05:59:06.430Z",
   "groups": [
     {
       "id": "g-about",
-      "label": "나누리 소개",
+      "label": "조합 소개",
       "href": "./about.html",
       "header": true,
       "footer": true,
       "items": [
         {
           "id": "m-about",
-          "label": "나누리는",
+          "label": "나누리 이야기",
           "href": "./about.html",
           "newTab": false,
           "header": true,
@@ -27,7 +27,7 @@
         },
         {
           "id": "m-vision",
-          "label": "비전 & 미션",
+          "label": "비전과 가치",
           "href": "./vision.html",
           "newTab": false,
           "header": true,
@@ -35,7 +35,7 @@
         },
         {
           "id": "m-history",
-          "label": "사업연혁",
+          "label": "걸어온 길",
           "href": "./history.html",
           "newTab": false,
           "header": true,
@@ -45,7 +45,7 @@
     },
     {
       "id": "g-biz",
-      "label": "주요 사업",
+      "label": "사업 안내",
       "href": "./seoul-gasa.html",
       "header": true,
       "footer": true,
@@ -84,7 +84,7 @@
         },
         {
           "id": "m-care-repair",
-          "label": "한 번에 서비스",
+          "label": "원스톱 서비스",
           "href": "./care-repair.html",
           "newTab": false,
           "header": true,
@@ -100,7 +100,7 @@
         },
         {
           "id": "m-gasa-edu",
-          "label": "가사관리사 교육",
+          "label": "가사관리사 양성교육",
           "href": "./gasa-edu.html",
           "newTab": false,
           "header": true,
@@ -110,7 +110,7 @@
     },
     {
       "id": "g-apply",
-      "label": "온라인 신청",
+      "label": "서비스 신청",
       "href": "./online-program.html",
       "header": true,
       "footer": true,
@@ -142,7 +142,7 @@
       "items": [
         {
           "id": "m-notice",
-          "label": "공지사항",
+          "label": "새소식",
           "href": "./notice.html",
           "newTab": false,
           "header": true,
