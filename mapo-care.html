@@ -36,7 +36,6 @@
 
   <title>마포형 통합돌봄 | 나누리사회적협동조합</title>
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="./css/reset.css" rel="stylesheet" type="text/css" />
 </head>
 
@@ -48,7 +47,7 @@
 <!-- ================================================================
   1. 서브 히어로 + 주요사업 서브 메뉴
 ================================================================= -->
-<section id="mcHero" aria-label="일반가사 특화서비스 소개">
+<section id="mcHero" aria-label="마포형 통합돌봄 소개">
   <style>
     #mcHero{
       --logoBarH:84px;
@@ -58,7 +57,7 @@
       overflow:hidden;
       color:#fff;
       background:#111;
-      font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-family:var(--nnr-font);
       -webkit-font-smoothing:antialiased;
     }
     #mcHero *{box-sizing:border-box;}
@@ -127,7 +126,7 @@
     }
     #mcHero .chip{
       display:inline-flex; align-items:center; gap:8px;
-      padding:9px 16px; border-radius:999px;
+      padding:9px 16px; border-radius:10px;
       background:rgba(10,10,10,.34);
       border:1px solid rgba(255,255,255,.24);
       backdrop-filter:saturate(140%) blur(10px);
@@ -155,14 +154,14 @@
     #mcHero .subnav ul::-webkit-scrollbar{ display:none; }
     #mcHero .subnav a{
       display:inline-flex; align-items:center; white-space:nowrap;
-      padding:10px 18px; border-radius:999px;
+      padding:10px 18px; border-radius:10px;
       font-size:15px; font-weight:700; letter-spacing:-.02em;
       color:#374151; text-decoration:none;
       transition:background .25s ease, color .25s ease;
     }
     #mcHero .subnav a:hover{ background:rgba(63,122,77,.1); color:var(--green-deep); }
     #mcHero .subnav a.is-current{
-      background:linear-gradient(180deg,#075327 0%,#003f1f 100%);
+      background:linear-gradient(180deg,#025a00 0%,#013f00 100%);
       color:#fff; box-shadow:0 8px 20px rgba(0,55,28,.22);
     }
 
@@ -204,13 +203,10 @@
 
     <nav class="subnav" aria-label="주요사업 메뉴">
       <ul>
-        <li><a href="https://www.nanuricoop.co.kr/seoul-gasa.html">서울형가사서비스</a></li>
-        <li><a href="https://www.nanuricoop.co.kr/gasa.html">일반가사특화서비스</a></li>
-        <li><a href="https://www.nanuricoop.co.kr/seoul-housecare.html">서울시안심집수리</a></li>
-        <li><a href="https://www.nanuricoop.co.kr/housecare.html">일반 집수리/인테리어</a></li>
-        <li><a href="https://www.nanuricoop.co.kr/care-repair.html">한 번에 서비스</a></li>
-        <li><a href="https://www.nanuricoop.co.kr/mapo-care.html" class="is-current" aria-current="page">마포형 통합돌봄</a></li>
-        <li><a href="https://www.nanuricoop.co.kr/gasa-edu.html">가사관리사 교육</a></li>
+        <li><a href="./seoul-gasa.html">가사서비스</a></li>
+        <li><a href="./gasa.html">특화서비스</a></li>
+        <li><a href="./seoul-housecare.html">서울시 집수리</a></li>
+        <li><a href="./mapo-care.html" class="is-current" aria-current="page">마포형통합돌봄</a></li>
       </ul>
     </nav>
   </div>
@@ -224,7 +220,7 @@
   <style>
     #mcInfo{
       --green-deep:#1f3b2a; --green:#3f7a4d; --mint:#3fb8a4; --line:#e6eee8; --blue:#0b4a8b; --red:#d23b3b;
-      font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-family:var(--nnr-font);
       max-width:1000px; margin:0 auto; padding:70px 20px 40px; color:#111827;
     }
     #mcInfo *{box-sizing:border-box;}
@@ -237,13 +233,13 @@
     #mcInfo .notice{
       display:flex; gap:14px; flex-wrap:wrap; align-items:center;
       padding:20px 24px; border-radius:18px; margin-bottom:28px;
-      background:linear-gradient(135deg,#075327 0%,#0a6a3a 100%); color:#fff; box-shadow:0 12px 28px rgba(0,55,28,.24);
+      background:linear-gradient(135deg,#025a00 0%,#037000 100%); color:#fff; box-shadow:0 12px 28px rgba(0,55,28,.24);
     }
-    #mcInfo .notice .tag{ padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); font-size:12px; font-weight:800; letter-spacing:.06em; }
+    #mcInfo .notice .tag{ padding:6px 12px; border-radius:10px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); font-size:12px; font-weight:800; letter-spacing:.06em; }
     #mcInfo .notice strong{ font-size:clamp(17px,2vw,21px); font-weight:900; letter-spacing:-.02em; }
     #mcInfo .notice small{ width:100%; font-size:13px; color:rgba(255,255,255,.82); line-height:1.6; }
 
-    #mcInfo .panel{ background:#fff; border:1px solid #ebe7df; border-radius:26px; padding:34px 32px 28px; margin-bottom:24px; box-shadow:0 14px 40px rgba(0,0,0,.06); }
+    #mcInfo .panel{ background:#fff; border:1px solid #ebe7df; border-radius:20px; padding:34px 32px 28px; margin-bottom:24px; box-shadow:0 14px 40px rgba(0,0,0,.06); }
     #mcInfo .panel-head small{ display:block; font-size:12px; font-weight:800; letter-spacing:.18em; color:var(--mint); margin-bottom:6px; text-transform:uppercase; }
     #mcInfo .panel-head h3{ margin:0; font-size:clamp(21px,2.4vw,26px); font-weight:900; letter-spacing:-.03em; }
     #mcInfo .panel-head .bar{ display:block; width:48px; height:4px; border-radius:2px; margin:14px 0 16px; background:linear-gradient(90deg,var(--green),var(--mint)); }
@@ -300,9 +296,9 @@
   </p>
 
   <div class="notice">
-    <span class="tag">꼭 확인하세요</span>
-    <strong>서울형 가사서비스 · 서울시 안심집수리와는 별도 사업입니다</strong>
-    <small>마포구가 대상자로 결정한 분께 제공되며, 본인부담금과 이용 한도는 대상자 결정 내용에 따라 달라집니다. 아래 금액은 2026년 마포구 운영 기준이며 변경될 수 있습니다.</small>
+    <span class="tag">먼저 확인해 주세요</span>
+    <strong>마포구가 대상자를 정하는 사업입니다</strong>
+    <small>서울형 가사서비스 · 서울시 집수리와는 별도 사업으로, 마포구가 대상자로 결정한 분께 제공됩니다. 본인부담금과 이용 한도는 대상자 결정 내용에 따라 달라지며, 아래 금액은 2026년 마포구 운영 기준으로 변경될 수 있습니다.</small>
   </div>
 
   <!-- 가사지원 -->
@@ -348,7 +344,7 @@
       <small>Home Repair</small>
       <h3>튼튼주거지원</h3>
       <span class="bar" aria-hidden="true"></span>
-      <p>생활에 불편을 주는 소규모 수리를 해결해 드립니다. 일반 유료 집수리·서울시 안심집수리와 지원 범위가 다릅니다.</p>
+      <p>생활에 불편을 주는 소규모 수리를 해결해 드립니다. 일반 집수리·서울시 집수리와 지원 범위가 다릅니다.</p>
     </div>
     <div class="tbl-wrap">
       <table>
@@ -378,13 +374,13 @@
       </div>
     </div>
     <p class="memo">※ 개인 생애 <strong>200만원 한도</strong> 내에서 지원되며, 재료비는 한도 안에서 영수증 증빙으로 청구합니다. 출장비 등 세부 기준은 상담 시 안내해 드립니다.<br>
-      ※ 제외 작업이 필요하다면 <a href="https://www.nanuricoop.co.kr/housecare.html">일반 집수리</a> 또는 <a href="https://www.nanuricoop.co.kr/seoul-housecare.html">서울시 안심집수리</a>로 상담해 드립니다.</p>
+      ※ 제외 작업이 필요하다면 <a href="./seoul-housecare.html#shGeneral">일반 집수리</a> 또는 <a href="./seoul-housecare.html">서울시 집수리</a>로 상담해 드립니다.</p>
   </div>
 
   <div class="flow">
     <h3>이용 절차</h3>
     <ol>
-      <li><b>상담 · 신청</b><span>거주지 동주민센터 또는 나누리 전화 상담</span></li>
+      <li><b>상담</b><span>거주지 동주민센터 또는 나누리 전화 상담</span></li>
       <li><b>대상자 결정</b><span>마포구 대상 확인 · 본인부담 결정</span></li>
       <li><b>서비스 배정</b><span>나누리 담당자 일정 조율</span></li>
       <li><b>서비스 제공</b><span>가사 · 이동 · 소규모 수리</span></li>
@@ -393,101 +389,35 @@
 </section>
 
 
+
 <!-- ================================================================
-  3. 상담 CTA
+  신청·상담 안내 — 주요 사업 페이지는 사업 안내만, 신청은 신청·상담 방법 페이지에서
 ================================================================= -->
-<section id="mcCta" aria-label="일반가사 특화서비스 신청하기">
+<section id="bizGuide" aria-label="신청·상담 안내">
   <style>
-    #mcCta{
-      --maxW:980px;
-      font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      background:#fff; padding:10px 18px 80px;
+    #bizGuide{
+      font-family:var(--nnr-font);
+      background:var(--nnr-soft); border-top:1px solid var(--nnr-line);
+      padding:44px 20px 48px; color:var(--nnr-text);
     }
-    #mcCta *{box-sizing:border-box;}
-    #mcCta .row{
-      max-width:var(--maxW); margin:0 auto;
-      display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px;
+    #bizGuide *{box-sizing:border-box;}
+    #bizGuide .in{
+      max-width:1000px; margin:0 auto;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 32px;
+      text-align:center;
     }
-    #mcCta .cta{
-      position:relative; display:flex; align-items:center; gap:20px;
-      min-height:150px; padding:28px 30px;
-      border-radius:26px; overflow:hidden; isolation:isolate;
-      text-decoration:none; color:#fff;
-      box-shadow:0 14px 40px rgba(0,0,0,.18);
-      transition:transform .35s ease, box-shadow .35s ease;
-    }
-    #mcCta .cta::before{
-      content:""; position:absolute; inset:0; z-index:-2;
-      background:var(--bg) center/cover no-repeat;
-      transition:transform .55s ease;
-    }
-    #mcCta .cta::after{
-      content:""; position:absolute; inset:0; z-index:-1;
-      background:var(--tint);
-    }
-    #mcCta .cta:hover{ transform:translateY(-4px); box-shadow:0 20px 48px rgba(0,0,0,.24); }
-    #mcCta .cta:hover::before{ transform:scale(1.04); }
-
-    #mcCta .tel{
-      --bg:url('./img/clean.jpg');
-      --tint:linear-gradient(135deg, rgba(7,83,39,.92) 0%, rgba(0,63,31,.78) 100%);
-    }
-    #mcCta .tel{ grid-column:1 / -1; }
-
-    #mcCta .ico{
-      width:64px; height:64px; flex:none; border-radius:18px;
-      display:grid; place-items:center;
-      background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.32);
-      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    }
-    #mcCta .ico svg{ width:32px; height:32px; }
-    #mcCta .txt{ flex:1; min-width:0; }
-    #mcCta .txt small{
-      display:block; font-size:12px; font-weight:700; letter-spacing:.18em;
-      text-transform:uppercase; color:rgba(255,255,255,.75); margin-bottom:6px;
-    }
-    #mcCta .txt strong{ display:block; font-size:26px; font-weight:900; letter-spacing:-.03em; line-height:1.25; }
-    #mcCta .txt span{ display:block; margin-top:6px; font-size:15px; font-weight:600; color:rgba(255,255,255,.9); }
-    #mcCta .txt em{
-      display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px;
-      background:rgba(255,255,255,.18); font-style:normal; font-size:11px; font-weight:700;
-      vertical-align:middle;
-    }
-    #mcCta .go{
-      width:44px; height:44px; flex:none; border-radius:50%;
-      display:grid; place-items:center;
-      background:#fff; color:#1f3b2a; font-size:22px; font-weight:900;
-      transition:transform .3s ease;
-    }
-    #mcCta .cta:hover .go{ transform:translateX(4px); }
-
-    @media (max-width:820px){
-      #mcCta{ padding:6px 14px 60px; }
-      #mcCta .row{ grid-template-columns:1fr; gap:14px; }
-      #mcCta .cta{ min-height:120px; padding:22px 20px; border-radius:20px; gap:14px; }
-      #mcCta .ico{ width:52px; height:52px; border-radius:14px; }
-      #mcCta .ico svg{ width:26px; height:26px; }
-      #mcCta .txt strong{ font-size:21px; }
-      #mcCta .txt span{ font-size:13.5px; }
-      #mcCta .go{ width:38px; height:38px; font-size:19px; }
+    #bizGuide p{ margin:0; font-size:17px; line-height:1.7; word-break:keep-all; }
+    #bizGuide a{ color:var(--nnr-green-700); font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+    #bizGuide .tel{ font-weight:700; color:var(--nnr-green-900); }
+    #bizGuide .tel a{ text-decoration:none; font-size:19px; letter-spacing:-.01em; }
+    @media (max-width:640px){
+      #bizGuide{ padding:34px 16px 38px; }
+      #bizGuide p{ font-size:15.5px; }
     }
   </style>
-
-  <div class="row">
-    <a class="cta tel" href="tel:0263480851" aria-label="마포형 통합돌봄 상담하기 02-6348-0851">
-      <span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><path d="M3.5 8.5a6 6 0 0 0 0 7M20.5 8.5a6 6 0 0 1 0 7"/>
-        </svg>
-      </span>
-      <span class="txt">
-        <small>Call</small>
-        <strong>마포형 통합돌봄 상담하기</strong>
-        <span>02-6348-0851 · 팩스 0504-420-8021 <em>Mobile Only</em></span>
-      </span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
-
+  <div class="in">
+    <p>신청·상담은 <a href="./online-program.html">신청·상담 방법</a> 페이지에서 안내합니다.</p>
+    <p class="tel">전화 상담 <a href="tel:0263480851">02-6348-0851</a></p>
   </div>
 </section>
 

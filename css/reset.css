@@ -1,3 +1,48 @@
+@charset "UTF-8";
+/* ========================================================================
+   글꼴: Pretendard 한 가지만, 이 파일 한 곳에서 불러옵니다.
+   (모든 페이지가 reset.css 를 불러오므로 페이지마다 따로 넣지 않습니다)
+   ======================================================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css');
+
+/* ========================================================================
+   나누리 공통 디자인 값 (색상 · 글꼴 · 글자 크기)
+   - 기본색: 나누리 초록 / 강조색: 주황 1가지 / 회색 단계
+   - 새로 만드는 화면은 아래 변수만 사용합니다.
+   ======================================================================== */
+:root{
+  --nnr-font: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  /* 초록 (기본색) */
+  --nnr-green-900: #1f3b2a;   /* 제목, 진한 배경 */
+  --nnr-green-700: #025a00;   /* 버튼, 링크 */
+  --nnr-green-500: #3f7a4d;   /* 보조 강조 */
+  --nnr-green-100: #e8f1ea;   /* 옅은 배경 */
+  --nnr-header:    #025a00;   /* 상단 메뉴 */
+
+  /* 강조색 (마감·금액 등 꼭 필요한 곳에만) */
+  --nnr-accent:    #c2410c;
+  --nnr-highlight: #e6cf9f; /* 2026-12-10 노란색 → 샴페인 골드 */
+
+  /* 회색 단계 */
+  --nnr-ink:   #1a1f1c;       /* 제목 글자 */
+  --nnr-text:  #374151;       /* 본문 글자 */
+  --nnr-muted: #6b7280;       /* 작은 설명 */
+  --nnr-line:  #e5e7eb;       /* 구분선 */
+  --nnr-soft:  #f6f5f1;       /* 옅은 회색 배경 */
+
+  /* 글자 크기 단계 */
+  --nnr-fs-h1: clamp(28px, 4.2vw, 48px);
+  --nnr-fs-h2: clamp(24px, 3vw, 36px);
+  --nnr-fs-h3: clamp(18px, 1.8vw, 22px);
+  --nnr-fs-body: 16px;
+  --nnr-fs-small: 14px;
+
+  /* 본문 폭 · 좌우 여백 */
+  --nnr-content: 1120px;
+  --nnr-gutter: 20px;
+}
+
 /* ========================================================================
    reset.css — Modern, minimal side-effect reset
    - 안전한 기본값으로 브라우저 기본 스타일 차이를 제거합니다.
@@ -29,6 +74,9 @@ body {
   margin: 0;
   min-height: 100svh; /* 모바일 환경 안전 뷰포트 */
   line-height: 1.5;
+  font-family: var(--nnr-font);
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -68,9 +116,8 @@ summary {
 }
 
 
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
 
-#nav-section .tp-header {position: fixed;top: 0;left: 0;width: 100%;z-index: 9999;background: #025a00f0;backdrop-filter: blur(12px);-webkit-backdrop-filter: blur(12px);transition: background 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),box-shadow 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),transform 0.42s cubic-bezier(0.33, 1, 0.68, 1),color 0.3s ease;will-change: transform;font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;color: #ffffff;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;margin: 0;padding: 0;box-sizing: border-box;line-height: 1.5;border-bottom: 1px solid rgba(255,255,255,0.08);}
+#nav-section .tp-header {position: fixed;top: 0;left: 0;width: 100%;z-index: 9999;background: #025a00f0;backdrop-filter: blur(12px);-webkit-backdrop-filter: blur(12px);transition: background 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),box-shadow 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),transform 0.42s cubic-bezier(0.33, 1, 0.68, 1),color 0.3s ease;will-change: transform;font-family: var(--nnr-font);color: #ffffff;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;margin: 0;padding: 0;box-sizing: border-box;line-height: 1.5;border-bottom: 1px solid rgba(255,255,255,0.08);}
 
 #nav-section .tp-header.scrolled {box-shadow: 0 1px 20px rgba(0, 0, 0, 0.38);}
 
@@ -90,13 +137,13 @@ summary {
 
 #nav-section .tp-nav__item {position: relative;height: 100%;display: flex;align-items: center;list-style: none;}
 
-#nav-section .tp-nav__link {display: flex;align-items: center;height: 100%;padding: 0 24px;font-size: 15.5px;font-weight: 500;color: #ffffff;text-decoration: none;letter-spacing: -0.02em;transition: color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),padding 0.45s cubic-bezier(0.33, 1, 0.68, 1);white-space: nowrap;position: relative;cursor: pointer;font-family: 'Noto Sans KR', sans-serif;background: none;border: none;}
+#nav-section .tp-nav__link {display: flex;align-items: center;height: 100%;padding: 0 30px;font-size: 17.5px;font-weight: 600;color: #ffffff;text-decoration: none;letter-spacing: -0.02em;transition: color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),padding 0.45s cubic-bezier(0.33, 1, 0.68, 1);white-space: nowrap;position: relative;cursor: pointer;font-family: var(--nnr-font);background: none;border: none;}
 
 #nav-section .tp-header.top-transparent:not(.menu-open) .tp-nav__link {color: #ffffff;}
 
-#nav-section .tp-nav.has-active .tp-nav__link {padding: 0 38px;}
+#nav-section .tp-nav.has-active .tp-nav__link {padding: 0 42px;}
 
-#nav-section .tp-nav__link::after {content: '';position: absolute;bottom: 0;left: 50%;transform: translateX(-50%) scaleX(0);width: calc(100% - 48px);height: 2px;background: #ffffff;transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);transform-origin: center;}
+#nav-section .tp-nav__link::after {content: '';position: absolute;bottom: 0;left: 50%;transform: translateX(-50%) scaleX(0);width: calc(100% - 60px);height: 2px;background: #ffffff;transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);transform-origin: center;}
 
 #nav-section .tp-nav__item.active .tp-nav__link {color: #ffffff;}
 
@@ -106,7 +153,7 @@ summary {
 
 #nav-section .tp-lang {display: flex;align-items: center;gap: 12px;margin-left: 40px;flex-shrink: 0;z-index: 10001;}
 
-#nav-section .tp-lang__btn {font-family: 'Noto Sans KR', sans-serif;font-size: 13px;font-weight: 500;color: rgba(255,255,255,0.5);background: none;border: none;cursor: pointer;letter-spacing: 0.04em;padding: 4px 2px;transition: color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);line-height: 1.5;}
+#nav-section .tp-lang__btn {font-family: var(--nnr-font);font-size: 13px;font-weight: 500;color: rgba(255,255,255,0.5);background: none;border: none;cursor: pointer;letter-spacing: 0.04em;padding: 4px 2px;transition: color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);line-height: 1.5;}
 
 #nav-section .tp-lang__btn.active { color: #ffffff; }#nav-section .tp-lang__btn:hover { color: #ffffff; }
 
@@ -126,7 +173,7 @@ summary {
 
 #nav-section .tp-dropdown.visible .tp-dropdown__col:nth-child(1) { transition-delay: 0.04s; }#nav-section .tp-dropdown.visible .tp-dropdown__col:nth-child(2) { transition-delay: 0.08s; }#nav-section .tp-dropdown.visible .tp-dropdown__col:nth-child(3) { transition-delay: 0.12s; }#nav-section .tp-dropdown.visible .tp-dropdown__col:nth-child(4) { transition-delay: 0.16s; }#nav-section .tp-dropdown.visible .tp-dropdown__col:nth-child(5) { transition-delay: 0.20s; }#nav-section .tp-dropdown.visible .tp-dropdown__col:nth-child(6) { transition-delay: 0.24s; }
 
-#nav-section .tp-dropdown__link {display: block;padding: 8px 12px;font-size: 14px;font-weight: 400;color: rgba(255,255,255,0.72);text-decoration: none;letter-spacing: -0.01em;transition: color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);white-space: nowrap;text-align: center;border-radius: 4px;font-family: 'Noto Sans KR', sans-serif;background: none;border: none;line-height: 1.6;}
+#nav-section .tp-dropdown__link {display: block;padding: 13px 14px;font-size: 15.5px;font-weight: 600;color: rgba(255,255,255,0.92);text-decoration: none;letter-spacing: -0.01em;transition: color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);white-space: nowrap;text-align: center;border-radius: 4px;font-family: var(--nnr-font);background: none;border: none;line-height: 1.6;}
 
 #nav-section .tp-dropdown__link:hover {color: #ebf6a5;transform: scale(1.02);}
 
@@ -144,11 +191,11 @@ summary {
 
 #nav-section .tp-hamburger.open .tp-hamburger__line:nth-child(1) { transform: translateY(0) rotate(45deg); }#nav-section .tp-hamburger.open .tp-hamburger__line:nth-child(2) { opacity: 0; }#nav-section .tp-hamburger.open .tp-hamburger__line:nth-child(3) { transform: translateY(0) rotate(-45deg); }
 
-#nav-section .tp-mobile-menu {display: none;position: fixed;inset: 0;width: 100%;height: 100dvh;background: #025a00f0;z-index: 10000;overflow-y: auto;-webkit-overflow-scrolling: touch;padding: 0 28px 40px;opacity: 0;transform: translateX(100%);transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;line-height: 1.5;box-sizing: border-box;}
+#nav-section .tp-mobile-menu {display: none;position: fixed;inset: 0;width: 100%;height: 100dvh;background: var(--nnr-header);z-index: 10000;overflow-y: auto;-webkit-overflow-scrolling: touch;padding: 0 28px 40px;opacity: 0;transform: translateX(100%);transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);font-family: var(--nnr-font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;color: #ffffff;line-height: 1.5;box-sizing: border-box;}
 
 #nav-section .tp-mobile-menu.open {opacity: 1;transform: translateX(0);}
 
-#nav-section .tp-mobile-header {display: flex;align-items: center;height: 68px;margin: 0 -28px;padding: env(safe-area-inset-top, 0px) 28px 0 28px;position: sticky;top: 0;background: #025a00f0;z-index: 20;flex-shrink: 0;box-sizing: border-box;}
+#nav-section .tp-mobile-header {display: flex;align-items: center;height: 68px;margin: 0 -28px;padding: env(safe-area-inset-top, 0px) 28px 0 28px;position: sticky;top: 0;background: var(--nnr-header);z-index: 20;flex-shrink: 0;box-sizing: border-box;}
 
 #nav-section .tp-mobile-header::after {content: '';position: absolute;left: 28px;right: 28px;bottom: 0;height: 1px;}
 
@@ -186,7 +233,7 @@ summary {
     letter-spacing: -0.02em;
     cursor: pointer;
     transition: color 0.3s ease;
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: var(--nnr-font);
     background: none;
     border: none;
     line-height: 1.5;
@@ -250,7 +297,7 @@ summary {
     color: rgba(255,255,255,0.72);
     text-decoration: none;
     transition: color 0.3s ease;
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: var(--nnr-font);
     line-height: 1.6;
   }
 
@@ -258,35 +305,16 @@ summary {
     color: #ebf6a5;
   }
 
-  #nav-section .tp-mobile-lang {
-    display: flex;
-    gap: 16px;
-    margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  #nav-section .tp-mobile-lang__btn {
-    font-family: 'Noto Sans KR', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.52);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 6px 4px;
-    transition: color 0.3s ease;
-    line-height: 1.5;
-  }
-
-  #nav-section .tp-mobile-lang__btn.active {
+  #nav-section .tp-mobile-sub__link--all {
+    font-weight: 600;
     color: #ffffff;
   }
 
+
 /*  @media (max-width: 1200px) {
     #nav-section .tp-header__inner { padding: 0 40px; }
-    #nav-section .tp-nav__link { padding: 0 16px; font-size: 14.5px; }
-    #nav-section .tp-nav.has-active .tp-nav__link { padding: 0 26px; }
+    #nav-section .tp-nav__link { padding: 0 20px; font-size: 16.5px; }
+    #nav-section .tp-nav.has-active .tp-nav__link { padding: 0 30px; }
     #nav-section .tp-dropdown__inner { padding: 28px 40px 36px; }
   } */
 
@@ -303,3 +331,24 @@ summary {
 #nav-section .tp-mobile-nav__link {padding: 20px 0;font-size: 16px;}
 
 }
+/* 상단 메뉴 글자를 키운 뒤, 좁은 PC 화면(1201~1400px)에서 줄바꿈·겹침 없게 */
+@media (min-width: 1201px) and (max-width: 1400px) {
+  #nav-section .tp-nav__link { padding: 0 22px; font-size: 16.5px; }
+  #nav-section .tp-nav.has-active .tp-nav__link { padding: 0 30px; }
+  #nav-section .tp-nav__link::after { width: calc(100% - 44px); }
+}
+
+/* 드롭다운 왼쪽 소개 칸 (menu3.js layoutIntro / setIntro) */
+#nav-section .tp-dropdown__intro {position: absolute;top: 34px;left: 60px;width: 360px;padding: 6px 0;box-sizing: border-box;font-family: var(--nnr-font);color: #fff;opacity: 0;transform: translateY(10px);transition: opacity 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);pointer-events: none;word-break: keep-all;}
+#nav-section .tp-dropdown.visible .tp-dropdown__intro {opacity: 1;transform: translateY(0);transition-delay: 0.06s;}
+#nav-section .tp-dropdown__intro.is-hidden {display: none;}
+#nav-section .tp-dropdown__intro-eyebrow {display: block;font-size: 15px;font-weight: 600;letter-spacing: 0.02em;color: var(--nnr-highlight, #e6cf9f);margin-bottom: 8px;min-height: 1em;}
+#nav-section .tp-dropdown__intro-eyebrow:empty {display: none;}
+#nav-section .tp-dropdown__intro-title {display: block;font-size: 28px;font-weight: 700;line-height: 1.35;letter-spacing: -0.02em;margin-bottom: 14px;}
+#nav-section .tp-dropdown__intro-desc {margin: 0;font-size: 17.5px;font-weight: 400;line-height: 1.7;color: rgba(255, 255, 255, 0.85);}
+#nav-section .tp-dropdown__intro-desc:empty {display: none;}
+#nav-section .tp-dropdown__intro.is-swap .tp-dropdown__intro-eyebrow,
+#nav-section .tp-dropdown__intro.is-swap .tp-dropdown__intro-title,
+#nav-section .tp-dropdown__intro.is-swap .tp-dropdown__intro-desc {animation: tpIntroSwap 0.32s cubic-bezier(0.25, 0.1, 0.25, 1);}
+@keyframes tpIntroSwap {from {opacity: 0;transform: translateY(6px);} to {opacity: 1;transform: none;}}
+@media (prefers-reduced-motion: reduce) {#nav-section .tp-dropdown__intro.is-swap * {animation: none;}}

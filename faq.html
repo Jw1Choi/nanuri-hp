@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="canonical" href="https://nanuricoop.co.kr/faq.html" />
+  <link rel="icon" href="./img/favicon.png" sizes="any">
+  <link rel="shortcut icon" href="./img/favicon.png" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="./img/favicon.png">
+  <meta name="robots" content="index,follow" />
+  <meta name="subject" content="나누리사회적협동조합" />
+  <meta name="title" content="자주 묻는 질문 | 나누리사회적협동조합" />
+  <meta name="author" content="나누리사회적협동조합">
+  <meta name="description" content="나누리 가사서비스·정리수납의 요금, 결제, 예약·변경·취소, 서비스 범위, 서울시 안심집수리 지원 대상과 비용에 대해 많이 묻는 질문과 답을 모았습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="나누리사회적협동조합" />
+  <meta property="og:title" content="자주 묻는 질문 | 나누리사회적협동조합" />
+  <meta property="og:url" content="https://nanuricoop.co.kr/faq.html" />
+  <title>자주 묻는 질문 | 나누리사회적협동조합</title>
+  <link href="./css/reset.css" rel="stylesheet" type="text/css" />
+  <link href="./css/style.css" rel="stylesheet" type="text/css" />
+  <link href="./css/nnr-page.css" rel="stylesheet" type="text/css" />
+  <style>
+    /* 자주 묻는 질문 — 전화하기 전에 먼저 찾아볼 수 있게 검색·많이 묻는 질문·분류를 둡니다 */
+    .fq{ padding-top: 80px; }
+    @media (max-width: 1200px){ .fq{ padding-top: 64px; } }
+    .fq .nnr-wrap{ max-width: calc(880px + var(--nnr-gutter) * 2); }
+    .fq-head{ padding: 64px 0 32px; }
+    .fq-head h1{ margin: 0; font-size: var(--nnr-fs-h1); font-weight: 800; letter-spacing: -.02em; color: var(--nnr-ink); }
+    .fq-head p{ margin: 12px 0 0; font-size: 17px; color: var(--nnr-text); }
+    .fq-search{ position: relative; margin-top: 24px; }
+    .fq-search input{ width: 100%; box-sizing: border-box; height: 56px; padding: 0 18px 0 50px; font: inherit; font-size: 17px; color: var(--nnr-ink); border: 1.5px solid var(--nnr-line); border-radius: 10px; background: #fff; }
+    .fq-search input:focus{ outline: none; border-color: var(--nnr-green-700); }
+    .fq-search svg{ position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--nnr-muted); }
+    .fq-top{ margin: 40px 0 0; }
+    .fq-top b{ display: block; margin-bottom: 14px; font-size: 22px; font-weight: 800; color: var(--nnr-green-900); letter-spacing: -0.02em; }
+    .fq-top ol{ margin: 0; padding: 0; list-style: none; counter-reset: fq; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 2px solid var(--nnr-green-900); }
+    .fq-top li{ counter-increment: fq; border-bottom: 1px solid var(--nnr-line); }
+    .fq-top a{ display: flex; align-items: baseline; gap: 14px; padding: 15px 2px; font-size: 17px; font-weight: 600; color: var(--nnr-ink); text-decoration: none; }
+    .fq-top a::before{ content: counter(fq, decimal-leading-zero); flex: 0 0 26px; font-size: 17px; font-weight: 800; color: var(--nnr-green-700); }
+    .fq-top a:hover{ color: var(--nnr-green-700); }
+    /* 분류 탭: 상단 메뉴가 보이면 그 바로 아래, 메뉴가 숨으면 화면 맨 위에 붙습니다 */
+    .fq-nav{ position: sticky; top: var(--fq-top, 80px); z-index: 50; display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 0; background: #fff; border-bottom: 1px solid var(--nnr-line); transition: top .42s cubic-bezier(0.33, 1, 0.68, 1); }
+    .fq-nav::before{ content: ""; position: absolute; top: 0; bottom: -1px; left: -100vw; right: -100vw; z-index: -1; background: #fff; border-bottom: 1px solid var(--nnr-line); }
+    .fq-cat, .fq-cat details{ scroll-margin-top: calc(var(--fq-top, 80px) + 76px); }
+    .fq-nav{ gap: 0; row-gap: 6px; }
+    .fq-nav a{ position: relative; display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 16px; font-size: 16px; line-height: 1.9; color: var(--nnr-muted); text-decoration: none; }
+    .fq-nav a:first-child{ padding-left: 0; }
+    .fq-nav a + a::before{ content: ""; position: absolute; left: -1px; top: 50%; width: 1px; height: 13px; margin-top: -6px; background: #d1d5db; }
+    .fq-nav a:hover{ color: var(--nnr-green-900); }
+    .fq-nav em{ font-style: normal; }
+    .fq-nav a.is-on{ color: var(--nnr-green-700); font-weight: 700; }
+    .fq-nav a.is-on em{ text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+    .fq-nav span{ font-size: 13px; font-weight: 500; color: #9ca3af; text-decoration: none; display: inline-block; }
+    .fq-body{ padding: 8px 0 40px; }
+    .fq-cat{ padding-top: 40px; }
+    .fq-cat h2{ margin: 0 0 8px; font-size: var(--nnr-fs-h3); font-weight: 800; color: var(--nnr-green-900); }
+    .fq-cat-note{ margin: 0 0 12px; font-size: 15px; color: var(--nnr-muted); }
+    .fq-cat-note a{ color: var(--nnr-green-700); }
+    .fq-cat details[open] summary{ color: var(--nnr-green-700); }
+    .fq-cat .nnr-acc__body p{ margin: 0 0 10px; color: var(--nnr-text); line-height: 1.75; }
+    .fq-cat .nnr-table-wrap{ margin: 4px 0 14px; }
+    .fq-cat .nnr-table td{ font-size: 15px; }
+    .fq-cat .nnr-table td:not(:first-child){ white-space: nowrap; font-weight: 700; color: var(--nnr-ink); }
+    .fq-empty{ display: none; padding: 40px 0; text-align: center; color: var(--nnr-muted); }
+    .fq.is-searching .fq-top{ display: none; }
+    mark.fq-hit{ background: #fff1c7; color: inherit; padding: 0 1px; }
+    .fq-help{ margin: 24px 0 96px; padding: 32px 28px; text-align: center; background: var(--nnr-green-900); color: #fff; border-radius: 10px; }
+    .fq-help h2{ margin: 0; font-size: 22px; font-weight: 800; color: #fff; }
+    .fq-help p{ margin: 8px 0 18px; color: rgba(255,255,255,.85); }
+    @media (max-width: 640px){
+      .fq-head{ padding: 40px 0 24px; }
+      .fq-top ol{ grid-template-columns: 1fr; }
+      .fq-top b{ font-size: 19px; }
+      .fq-top a{ font-size: 16px; padding: 13px 2px; }
+      .fq-nav{ flex-wrap: wrap; }
+      .fq-nav a{ flex: 0 0 auto; padding: 0 11px; font-size: 15px; }
+      .fq-nav span{ display: none; }
+      .fq-nav a:first-child{ padding-left: 0; }
+      .fq-help{ margin-bottom: 72px; }
+    }
+  </style>
+</head>
+
+<body data-header="solid">
+  <div id="menu_navi"></div>
+  <script src="./menu3.js"></script>
+
+<main class="nnr-page fq" id="faqPage">
+
+  <header class="fq-head">
+    <div class="nnr-wrap">
+      <h1>자주 묻는 질문</h1>
+      <p>가사서비스·정리수납·안심집수리에 대해 많이 물어보시는 내용을 모았어요. 전화하시기 전에 먼저 찾아보시면 바로 답을 확인하실 수 있어요.</p>
+      <div class="fq-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="fqSearch" placeholder="궁금한 단어를 넣어 보세요 (예: 취소, 세제, 주말)" aria-label="질문 검색" autocomplete="off">
+      </div>
+      <div class="fq-top">
+        <b>가장 많이 묻는 질문</b>
+        <ol><li><a href="#price-basic" data-open="price-basic">가사서비스는 얼마인가요?</a></li><li><a href="#use-scope" data-open="use-scope">가사서비스는 어디까지 해 주시나요?</a></li><li><a href="#book-today" data-open="book-today">원하는 날짜에 바로 방문할 수 있나요? 당일 예약도 되나요?</a></li><li><a href="#use-tools" data-open="use-tools">청소 도구나 세제는 가져오시나요?</a></li><li><a href="#price-pay" data-open="price-pay">결제는 어떻게 하나요?</a></li><li><a href="#book-change" data-open="book-change">예약 날짜를 바꾸거나 취소하려면 어떻게 하나요?</a></li></ol>
+      </div>
+    </div>
+  </header>
+
+  <div class="nnr-wrap">
+    <nav class="fq-nav" aria-label="질문 분류"><a href="#cat-price"><em>가격·결제</em><span>7</span></a><a href="#cat-book"><em>예약·변경·취소</em><span>5</span></a><a href="#cat-use"><em>이용</em><span>15</span></a><a href="#cat-house"><em>안심집수리</em><span>22</span></a></nav>
+    <div class="fq-body">
+<section class="fq-cat" id="cat-price" aria-labelledby="cat-price-h"><h2 id="cat-price-h">가격·결제</h2><div class="nnr-acc"><details id="price-basic"><summary>가사서비스는 얼마인가요?</summary><div class="nnr-acc__body"><p>기본 가사서비스는 3시간 기준으로 안내되고 있습니다. 기본 요금은 일상적인 청소·설거지·세탁 등 가사 작업을 기준으로 합니다. 정리수납, 에어컨 세척처럼 인원이나 장비가 다른 특화 작업은 별도 요금이 적용됩니다.</p><div class="nnr-table-wrap"><table class="nnr-table"><tbody><tr><td>평일</td><td>70,000원</td></tr><tr><td>주말 또는 36평 이상</td><td>80,000원</td></tr></tbody></table></div></div></details><details id="price-organize"><summary>정리수납 비용은 얼마인가요?</summary><div class="nnr-acc__body"><p>특화서비스(정리수납)는 2인 1조로 서비스를 제공하며, 3시간 기준 160,000원으로 안내해 드리고 있습니다. 옷장·주방·냉장고·팬트리 등 정리할 공간과 물건의 양에 따라 필요한 시간과 인원이 달라질 수 있습니다.</p><div class="nnr-table-wrap"><table class="nnr-table"><tbody><tr><td>정리수납</td><td>160,000원</td><td>2인 1조</td></tr></tbody></table></div><p>정리수납은 물건을 종류와 사용 빈도에 맞춰 분류하고 보관 위치를 정하는 작업입니다. 물건을 비우거나 배치할 곳을 정해야 하는 경우에는 이용자의 의견을 확인하면서 진행하므로, 버릴 것과 남길 것을 미리 정해 두시면 작업에 도움이 됩니다.</p><p>희망 공간의 전체 사진과 가장 불편한 점을 알려 주세요. 기본 시간에 가능한 범위, 추가 시간이 필요한 부분, 수납용품 구매가 필요한지와 별도 비용 여부를 예약 전에 확인하실 수 있습니다.</p></div></details><details id="price-special"><summary>특화서비스 종류와 가격이 궁금해요</summary><div class="nnr-acc__body"><div class="nnr-table-wrap"><table class="nnr-table"><tbody><tr><td>주방후드 세척·교체</td><td>모델과 개수에 따라 다름</td></tr><tr><td>장난감 세척·정리 (세척·소독·살균)</td><td>80,000원</td></tr><tr><td>음식조리</td><td>80,000원</td></tr><tr><td>정리수납 (2인 1조)</td><td>160,000원</td></tr><tr><td>계절정리: 침구·커튼 세탁 및 교체 (2인 1조)</td><td>160,000원</td></tr><tr><td>매트리스·소파 청소</td><td>80,000원</td></tr><tr><td>화장실 딥클린</td><td>오염도에 따라 다름</td></tr></tbody></table></div></div></details><details id="price-extra"><summary>추가 요금은 언제 생기나요?</summary><div class="nnr-acc__body"><p>예약한 시간보다 오래 이용하거나, 기본 가사 범위를 넘어 별도 인력·장비·자재가 필요한 작업을 추가하면 비용이 달라질 수 있습니다. 예를 들어 일상적인 욕실 청소와 전문적인 오염 제거, 일반 가사청소와 정리수납은 작업 방식이 다릅니다.</p><p>원하는 작업을 처음 접수할 때 함께 알려 주셔야 비용과 가능한 범위를 정확히 확인할 수 있습니다. 추가 작업이 필요하다면 작업 내용, 추가 금액, 진행 여부를 먼저 확인해 주세요. 예약한 시간만 이용하고 싶은 경우에는 우선 처리할 작업을 정해 시간 안에서 진행할 범위를 조율하시면 됩니다.</p></div></details><details id="price-card"><summary>카드 결제나 현금영수증·세금계산서 발급이 되나요?</summary><div class="nnr-acc__body"><p>서비스 종류와 일반 유료 이용인지 바우처 이용인지에 따라 결제 방법이 달라질 수 있습니다. 예약 전에 카드·계좌이체 등 원하시는 결제수단과 결제 시점을 확인해 주세요. 바우처 이용은 해당 사업에서 정한 카드와 이용 조건을 따라야 합니다.</p></div></details><details id="price-voucher"><summary>정부지원 바우처(서울형 가사서비스 등)를 쓸 수 있나요?</summary><div class="nnr-acc__body"><p>네. 나누리사회적협동조합은 정부 지정 가사서비스 제공기관이라 해당 바우처 카드로 결제할 수 있습니다. 자세한 내용은 <a href="./35.html">서울형 가사서비스 안내</a>를 확인해 주세요.</p></div></details><details id="price-pay"><summary>결제는 어떻게 하나요?</summary><div class="nnr-acc__body"><p>고객님이 등록해 주신 정보를 바탕으로, 서비스가 끝난 날부터 7일 이내에 청구서를 보내 드립니다. 청구서는 [결제선생] 앱을 통해 발송되며 카카오톡으로 확인하실 수 있습니다. '나누리사회적협동조합' 이름으로 온 것이 맞는지 확인해 주세요.</p><p>바우처 카드로 결제하시면 바우처에서 차감됩니다. 결제가 어려우시면 사무실(<a href="tel:0263480851">02-6348-0851</a>)로 연락 주세요.</p></div></details></div></section>
+<section class="fq-cat" id="cat-book" aria-labelledby="cat-book-h"><h2 id="cat-book-h">예약·변경·취소</h2><div class="nnr-acc"><details id="book-how"><summary>예약은 어떻게 하나요?</summary><div class="nnr-acc__body"><p>홈페이지 상단의 [신청·상담 방법] → [서울형가사서비스] → [나누리 가사서비스 예약하기] → [로그인] 순서로 필요한 서비스를 접수하실 수 있습니다. <a href="https://nnrcoop.housekeeping.co.kr/" target="_blank" rel="noopener noreferrer">예약 사이트 바로 가기</a></p><p>접수할 때 ① 필요한 서비스 ② 이용 지역 ③ 희망 작업 날짜·시간 ④ 집의 평수나 작업할 공간 ⑤ 특별히 요청할 내용을 알려 주세요.</p><p>접수 → 내용 확인(전화) → 작업 범위·금액·가능 일정 안내 → 예약 확정 순서로 진행합니다. 확정 안내를 받으시면 실제 방문일, 시작 시간, 총금액, 준비물을 확인해 주세요. 대표번호는 <a href="tel:0263480851">02-6348-0851</a>입니다.</p></div></details><details id="book-change"><summary>예약 날짜를 바꾸거나 취소하려면 어떻게 하나요?</summary><div class="nnr-acc__body"><p>변경이나 취소가 필요하면 예약자 이름, 예약한 서비스와 날짜, 바꾸고 싶은 날짜를 알려 주세요. 방문 일정은 담당자와 현장 일정이 함께 맞춰져 있으므로 가능한 한 빨리 연락해 주세요.</p><p>변경을 요청하셨더라도 새 일정은 담당자가 확인한 뒤 안내한 내용으로 확정됩니다. 예약이 임박했거나 당일 일정이라면 대표번호 <a href="tel:0263480851">02-6348-0851</a>로 연락해 주세요.</p></div></details><details id="book-fee"><summary>예약을 바꾸거나 취소하면 비용이 드나요?</summary><div class="nnr-acc__body"><p>변경·취소 시 비용이 발생하는지는 서비스 종류와 취소 시점, 해당 예약에 안내된 조건에 따라 확인해야 합니다. 모든 예약이 언제든 무료로 취소되거나 같은 수수료가 적용되는 것은 아닙니다. 일정만 조정하고 싶다면 취소 대신 날짜 변경이 가능한지도 함께 확인해 주세요.</p></div></details><details id="book-date"><summary>예약한 날짜에 꼭 와 주시나요?</summary><div class="nnr-acc__body"><p>예약 사이트에서 선택하신 날짜와 시간에 바로 관리사가 방문하는 방식은 아닙니다. 전화 상담에서 필요한 서비스, 이용 지역, 희망 날짜와 현장 상태를 확인한 뒤 실제 방문 일정과 작업 범위, 비용을 따로 조율합니다. 원하는 작업일이 정해져 있다면 예약 메모에 적어 주시고, 상담 중 다시 확인해 주세요.</p></div></details><details id="book-today"><summary>원하는 날짜에 바로 방문할 수 있나요? 당일 예약도 되나요?</summary><div class="nnr-acc__body"><p>희망 날짜에 방문할 수 있는지는 접수 후 담당자 배정과 작업 준비 상황을 확인해 결정합니다. 당일 접수나 가까운 날짜의 방문은 가능 여부를 먼저 확인해야 하며, 신청만으로 즉시 방문이 확정되지는 않습니다.</p><p>홈페이지에서 신청할 때 선택하신 날짜와 시간은 희망 일자이며, 실제 작업일은 상담에서 작업 범위와 비용을 확인한 뒤 따로 조율합니다. 빠른 확인이 필요한 일정은 대표번호로 문의해 주세요.</p></div></details></div></section>
+<section class="fq-cat" id="cat-use" aria-labelledby="cat-use-h"><h2 id="cat-use-h">이용</h2><div class="nnr-acc"><details id="use-scope"><summary>가사서비스는 어디까지 해 주시나요?</summary><div class="nnr-acc__body"><p>기본 가사서비스는 일상적인 방·거실·화장실·창틀 청소, 설거지, 세탁과 쓰레기 분리배출을 중심으로 진행합니다. 기본 3시간 안에서 집의 상태와 요청하신 작업에 맞춰 가능한 범위를 정합니다.</p><p>정리수납, 음식조리, 장난감 세척·책 정리, 에어컨이나 주방 후드 세척·교체 등은 별도 특화서비스로 안내됩니다. 일반 가사청소를 예약했다고 모든 특화 작업이 함께 포함되는 것은 아닙니다.</p><p>예약할 때 '욕실과 주방 중심', '설거지와 세탁 우선'처럼 필요한 작업의 순서를 알려 주세요. 오염이 심한 부위나 별도 장비가 필요한 작업이 있으면 사진을 함께 보내 기본 가사 범위에서 가능한지 먼저 확인해 주세요. (화장실 전문청소, 주방후드 세척, 곰팡이 제거, 정리수납 등은 특화서비스로 신청해 주세요.)</p></div></details><details id="use-tools"><summary>청소 도구나 세제는 가져오시나요?</summary><div class="nnr-acc__body"><p>일반 가사서비스는 <b>고객님 댁에 있는 청소 도구와 세제</b>를 사용하는 것이 원칙입니다. 원활한 진행을 위해 진공청소기, 밀대, 걸레, 주방·욕실 세제, 고무장갑, 쓰레기봉투를 미리 준비해 주세요.</p></div></details><details id="use-hours"><summary>몇 시간 동안 해 주시나요? 시간을 늘릴 수 있나요?</summary><div class="nnr-acc__body"><p>기본 가사서비스는 3시간 기준입니다. 이 시간 안에서 진행할 수 있는 작업량은 집의 크기, 물건의 양, 오염 정도와 요청하신 작업에 따라 달라집니다.</p><p>시간을 더 이용하고 싶으시면 접수할 때 희망 연장 시간과 작업 내용을 알려 주세요. 연장 가능 여부, 추가 요금과 종료 시간을 확인해 안내해 드립니다. 방문 당일에는 담당자의 다음 일정 때문에 연장이 어려울 수 있습니다.</p><p>기본 시간만 이용하실 경우에는 '욕실과 주방을 먼저, 시간이 남으면 세탁'처럼 순서를 정해 주시면 원하는 작업을 중심으로 진행하기 좋습니다.</p></div></details><details id="use-unfinished"><summary>시간 안에 다 못 끝내면 어떻게 되나요?</summary><div class="nnr-acc__body"><p>신청하신 시간 안에서 요청하신 우선순위에 따라 최선을 다해 관리해 드립니다. 집의 평수나 오염도에 따라 시간이 부족할 수 있으므로, 방문 전 가장 집중적으로 관리받고 싶은 구역(예: 주방, 욕실 위주)을 미리 알려 주시면 더 만족스러운 결과를 얻으실 수 있습니다.</p></div></details><details id="use-bath"><summary>욕실 찌든 때나 심한 곰팡이도 기본 청소에 들어가나요?</summary><div class="nnr-acc__body"><p>가사서비스에 화장실 청소가 포함되어 있지만, 오염도에 따라 특화서비스가 필요할 수 있습니다. 특화서비스(화장실 딥클린)는 나누리와 연계된 업체에서 진행하며, 견적을 위해 사진을 요청드리고 별도 요금이 부과됩니다.</p></div></details><details id="use-who"><summary>관리사님은 어떤 분들인가요? 신원 확인이 되나요?</summary><div class="nnr-acc__body"><p>나누리는 정부인증 가사서비스 제공기관으로, 교육받은 가사관리사가 서비스를 제공합니다. 나누리 소속 가사관리사는 신원 확인과 면접을 거쳐 선발되었으며 교육을 이수한 검증된 인력입니다. 정리수납 역시 정리수납 자격증을 취득한 분이 서비스를 제공합니다. <a href="./seoul-gasa.html#gsTeam">우리 관리사 팀 보기</a></p></div></details><details id="use-regular"><summary>정기적으로 이용하거나 같은 관리사님께 부탁할 수 있나요?</summary><div class="nnr-acc__body"><p>희망 이용 주기와 요일을 정해 정기 가사서비스를 상담하실 수 있습니다. 주 1회 이상 같은 요일·같은 시간대로 정기 서비스를 신청하시면 <b>전담 관리사 배정을 원칙</b>으로 합니다.</p><p>다만 담당자의 활동 지역과 일정에 따라 배정 가능 여부가 달라지며, 휴무나 일정 변경이 있으면 같은 담당자가 계속 방문하기 어려울 수 있습니다.</p></div></details><details id="use-change-staff"><summary>관리사님을 바꾸고 싶어요</summary><div class="nnr-acc__body"><p>관리사님과 일정 조율이 잘 안 되거나 소통이 어려운 경우, 서비스가 만족스럽지 않은 경우 다른 관리사님으로 바꿔 드립니다. 사무실(<a href="tel:0263480851">02-6348-0851</a>)로 연락 주세요.</p></div></details><details id="use-weekend"><summary>주말이나 퇴근 후에도 이용할 수 있나요?</summary><div class="nnr-acc__body"><p>기본 가사서비스는 주말 요금이 따로 안내되어 있습니다. 다만 실제 주말 배정 가능 여부는 희망 날짜와 담당자 일정에 따라 확인하며, 퇴근 후 저녁이나 공휴일 이용도 서비스별로 따로 확인합니다.</p><p>문의하실 때는 원하는 요일, 시작 가능한 시간, 끝나야 하는 시간을 함께 알려 주세요. 가사청소는 기본 3시간 작업을 기준으로 일정을 잡으므로 시작 시간과 종료 시간을 같이 생각해 주시면 좋습니다.</p></div></details><details id="use-area"><summary>우리 동네에도 와 주시나요?</summary><div class="nnr-acc__body"><p>방문 가능 지역은 가사청소·정리수납별로 확인합니다. 같은 지역이라도 필요한 서비스와 희망 날짜에 따라 담당자 배정 가능 여부가 달라질 수 있습니다. 가능한 요일이나 시간대를 두세 가지 함께 알려 주시면 일정 조율에 도움이 됩니다.</p></div></details><details id="use-gyeonggi"><summary>서울이 아닌 경기도에서도 이용할 수 있나요?</summary><div class="nnr-acc__body"><p>서울형 가사서비스 바우처는 서울시 거주 가구를 대상으로 하는 지원사업입니다. 경기도 등 서울 외 지역에 사신다면 서울시 바우처 이용 자격과 일반 유료 서비스의 방문 가능 여부를 나누어 확인해야 합니다.</p><p>거주하시는 시·구·동, 필요한 작업, 희망 일정을 알려 주세요. 일반 유료 가사청소·정리수납·집수리·건물청소는 지역과 작업 종류, 담당자 일정에 따라 방문 가능 여부를 확인하며, 지역에 따른 별도 비용이 있는지도 함께 안내해 드립니다. 경기도 전 지역 방문이 가능한 것은 아닙니다.</p></div></details><details id="use-away"><summary>집을 비운 상태에서도 이용할 수 있나요?</summary><div class="nnr-acc__body"><p>부재 중 작업이 가능한지는 서비스와 현장 여건에 맞춰 예약 전에 협의합니다. 집을 비우실 계획이라면 출입 방법, 작업 중 연락 가능한 분, 마무리 확인 방법을 미리 정해 주세요. 정리수납처럼 물건을 비울지 결정해야 하는 작업은 이용자의 확인이 필요할 수 있습니다.</p><p>출입 비밀번호나 열쇠 전달은 예약이 확정된 뒤 상담 때 안내받은 방법으로 진행해 주세요.</p></div></details><details id="use-pet"><summary>반려동물이 있어도 괜찮나요?</summary><div class="nnr-acc__body"><p>반려동물이 있다면 종류와 성향, 낯선 사람을 대하는 반응과 작업 중 머물 공간을 알려 주세요. 담당자 배정과 작업 동선을 확인하고, 필요하면 청소할 공간과 반려동물 공간을 나누는 방법을 조율합니다.</p></div></details><details id="use-care"><summary>아이 돌봄이나 어르신 간병도 해 주시나요?</summary><div class="nnr-acc__body"><p>가사서비스의 기본 범위는 청소·설거지·세탁 등 집안일 지원입니다. 아이를 단독으로 돌보거나 어르신의 신체 수발·간병을 하는 일은 가사서비스에 포함되지 않습니다. 아이나 어르신이 계신 집의 청소를 원하시면 필요한 가사 작업과 현장에서 주의할 점을 알려 주세요. 어르신 돌봄은 <a href="./mapo-care.html">통합돌봄 안내</a>를 확인해 주세요.</p></div></details><details id="use-damage"><summary>물건이 파손되거나 서비스가 불만족스러우면 어떻게 하나요?</summary><div class="nnr-acc__body"><p>물건 파손이나 작업 내용에 문제가 생기면 이용 날짜와 서비스 종류, 문제가 생긴 위치·내용을 정리해 알려 주세요. 전후 사진이나 확정받은 작업 범위가 있으면 함께 보내 주시면 확인에 도움이 됩니다. 담당자가 당시 작업과 상황을 확인한 뒤 필요한 점검과 처리 절차를 안내해 드립니다.</p><p>'어느 물건이 어떻게 손상되었는지' 또는 '예약한 작업 중 무엇이 부족했는지'를 구체적으로 알려 주세요. 보험 적용·보상, 재작업이나 담당자 변경 여부는 사실관계와 해당 기준에 따라 확인하며, 모든 상황에 같은 보상이나 무료 재작업이 자동으로 적용되는 것은 아닙니다. 빠른 확인이 필요하면 대표번호 <a href="tel:0263480851">02-6348-0851</a>로 연락해 주세요.</p></div></details></div></section>
+<section class="fq-cat" id="cat-house" aria-labelledby="cat-house-h"><h2 id="cat-house-h">안심집수리</h2><p class="fq-cat-note">서울시 안심 집수리 보조사업 2026년 공고 기준입니다. 금액·기간·기준은 해마다 바뀔 수 있습니다. <a href="./36.html">안심집수리 안내 보기</a></p><div class="nnr-acc"><details id="house-eligible"><summary>우리 집이 지원 대상인지 어떻게 알아요?</summary><div class="nnr-acc__body"><p>서울에 있는 지은 지 10년 넘은 저층주택(단독·다가구·다세대·연립)이 기본 대상입니다. 공시가격이 단독주택은 6억 5천만원, 공동주택은 세대별 6억원 이하여야 합니다. 건축물대장과 공시가격으로 바로 확인되니 상담 때 같이 봐 드려요.</p></div></details><details id="house-vulnerable"><summary>취약가구는 누구를 말하나요?</summary><div class="nnr-acc__body"><p>중위소득 100% 이하이면서 기초생활수급자, 차상위계층, 중증장애인, 65세 이상 어르신, 다자녀(18세 미만 자녀 2명 이상), 한부모, 다문화가족, 돌봄 통합지원 대상자 중 하나가 사는 집입니다. 함께 사는 가족 중 한 분만 해당해도 됩니다.</p></div></details><details id="house-general"><summary>취약가구가 아니면 못 받나요?</summary><div class="nnr-acc__body"><p>반지하 주택, 양성화된 옥탑방, 주택성능개선지원구역 안의 20년 넘은 저층주택이면 일반가구도 공사비의 50%까지 지원받을 수 있습니다. 구역 해당 여부는 상담 때 확인해 드려요.</p></div></details><details id="house-redev"><summary>재개발 구역인데 신청할 수 있나요?</summary><div class="nnr-acc__body"><p>재개발·재건축 정비구역이나 가로주택정비·소규모재건축 조합이 설립된 지역은 지원에서 빠집니다. 사람이 살지 않는 빈집, 법인 소유 건물, 무허가 건물도 제외됩니다.</p></div></details><details id="house-violation"><summary>건축물대장에 위반건축물로 나와 있어요.</summary><div class="nnr-acc__body"><p>원칙적으로는 제외지만, 현장조사에서 고치기 쉽다고 판단되고 집주인이 고칠 의사가 있으면 지원받을 수 있습니다. 이 경우 공사 완료 신청 전까지 위반건축물 표시를 해제해야 해요.</p></div></details><details id="house-again"><summary>예전에 희망의 집수리로 수리를 받았어요. 또 받을 수 있나요?</summary><div class="nnr-acc__body"><p>같은 공사(공종)는 중복 지원이 안 됩니다. 다른 공사라면 가능할 수 있어요. 주거급여의 수선유지급여로 집수리를 받고 있는 가구는 제외됩니다.</p></div></details><details id="house-work"><summary>어떤 공사를 지원해 주나요?</summary><div class="nnr-acc__body"><p>창호(샷시), 단열, 바닥 난방, 방수 같은 집 성능을 높이는 공사가 중심입니다. 어르신·장애인 댁은 문턱 없애기와 안전손잡이, 취약가구는 낡은 싱크대·변기·세면대 교체도 됩니다. LED 전등 교체와 소화기·화재감지기·가스누출경보기 설치도 포함돼요.</p></div></details><details id="house-wallpaper"><summary>도배·장판만 새로 하고 싶은데 되나요?</summary><div class="nnr-acc__body"><p>도배, 장판, 타일, 수전 같은 마감 공사만 따로 하는 건 안 됩니다. 단열이나 방수 같은 성능 공사를 하면서 함께 하는 건 가능해요.</p></div></details><details id="house-boiler"><summary>보일러 교체도 되나요?</summary><div class="nnr-acc__body"><p>보일러 교체는 서울시 다른 부서 사업에서 따로 지원하고 있어서 안심집수리로는 안 됩니다. 보일러 분배기나 상·하수도 배관 정비는 가능해요.</p></div></details><details id="house-leak"><summary>비가 새요. 옥상이나 외벽 공사도 되나요?</summary><div class="nnr-acc__body"><p>원래는 집 안 공사가 대상이지만, 누수 때문에 필요한 옥상·외벽 방수와 균열 보수는 지원됩니다. 누수 원인이 되는 구간에 한해서예요. 담장이나 바깥 계단처럼 집 안과 관계없는 곳은 안 됩니다.</p></div></details><details id="house-window"><summary>창호를 좋은 걸로 하면 더 받는다던데요?</summary><div class="nnr-acc__body"><p>맞습니다. 서울시 권장 기준 이상(창호는 에너지효율 2등급 이상 등)의 자재를 쓰면 그 공사비의 10%를 더 지원합니다. 취약가구 주택은 최대 120만원, 반지하는 최대 60만원까지예요.</p></div></details><details id="house-cost"><summary>제가 내야 하는 돈은 얼마예요?</summary><div class="nnr-acc__body"><p>취약가구는 공사비의 20%, 일반가구는 50%를 부담합니다. 예를 들어 취약가구가 1,000만원 공사를 하면 800만원은 보조금, 200만원은 자부담이에요. 상담 때 예상 자부담을 먼저 알려 드립니다.</p></div></details><details id="house-multi"><summary>다가구 주택인데 세대마다 1,200만원씩 받나요?</summary><div class="nnr-acc__body"><p>아닙니다. 다가구 주택이나 한 사람이 건물 전체를 가진 다세대·연립은 건물 전체 지원금 합계가 1,200만원을 넘을 수 없어요.</p></div></details><details id="house-pay"><summary>보조금은 언제, 누구에게 들어와요?</summary><div class="nnr-acc__body"><p>공사가 끝나고 완료 신청을 하면 구청이 현장을 확인한 뒤 3주 안에 집주인 명의 통장으로 지급합니다. 취약가구는 공사 시작할 때 일부(최대 30%)를 선금으로 받을 수도 있어요.</p></div></details><details id="house-when"><summary>언제 신청해요?</summary><div class="nnr-acc__body"><p>서울시가 보통 봄에 공고를 내고 접수 기간이 1~2주로 짧습니다(2026년은 3월 20일~27일). 예산이 다 쓰이면 일찍 끝나니 미리 상담받아 서류를 준비해 두시는 게 좋아요.</p></div></details><details id="house-where"><summary>어디에 신청해요?</summary><div class="nnr-acc__body"><p>사시는 구청 담당 부서에 냅니다. 나누리가 서류 준비와 견적서 작성을 함께 도와드려요.</p></div></details><details id="house-deadline"><summary>선정되면 공사는 언제까지 끝내야 해요?</summary><div class="nnr-acc__body"><p>선정 통보를 받고 1개월 안에 착수신고, 3개월 안에 공사 완료 신청을 해야 합니다. 기한을 넘기면 지원이 취소될 수 있어서 일정은 저희가 같이 챙겨 드려요.</p></div></details><details id="house-company"><summary>아무 업체에 맡겨도 되나요?</summary><div class="nnr-acc__body"><p>서울시 '집수리닷컴'에 등록된 시공업체만 참여할 수 있습니다. 나누리사회적협동조합은 서울시 집수리 등록업체입니다.</p></div></details><details id="house-defect"><summary>공사 후에 문제가 생기면요?</summary><div class="nnr-acc__body"><p>안심집수리는 시공업체가 하자보증보험에 꼭 가입해야 합니다. 공사 후 하자가 생기면 보증 기간 안에 보수를 받을 수 있어요.</p></div></details><details id="house-tenant"><summary>세입자가 사는 집인데, 신청하면 집주인에게 어떤 조건이 붙나요?</summary><div class="nnr-acc__body"><p>세입자가 있으면 4년 동안 임대료를 올리지 않고 거주 기간을 보장한다는 상생 협약서를 써야 합니다. 세입자가 바뀌어도 4년 동결은 그대로 유지돼요.</p></div></details><details id="house-inspect"><summary>공사 중에 구청에서 사람이 나오나요?</summary><div class="nnr-acc__body"><p>네. 신청 후 사전 현장조사, 공사 중 점검, 완료 후 준공조사가 있습니다. 공사 전·중·후 사진도 남겨야 해서 저희가 기록해 드려요.</p></div></details><details id="house-change"><summary>공사 내용을 중간에 바꿀 수 있나요?</summary><div class="nnr-acc__body"><p>바꿀 수는 있지만 변경 신고를 해야 합니다. 정해진 내용과 다르게 공사하면 보조금이 깎이거나 안 나올 수 있어요.</p></div></details></div></section>
+      <p class="fq-empty" id="fqEmpty">찾는 질문이 없어요. 아래 전화 상담으로 편하게 물어봐 주세요.</p>
+    </div>
+    <section class="fq-help" aria-labelledby="fqHelp">
+      <h2 id="fqHelp">찾는 답이 없으신가요?</h2>
+      <p>통화 중이거나 받지 못한 전화는 확인 후 다시 연락드립니다.</p>
+      <a class="nnr-btn nnr-btn--light" href="tel:0263480851">전화 상담 02-6348-0851</a>
+    </section>
+  </div>
+
+</main>
+
+  <div id="footer_template"></div>
+
+<script src="./js/jquery-1.11.0.min.js"></script>
+<script src="./js/validation1.js"></script>
+<script src="./js/main.js"></script>
+<script src="./js/footer.js"></script>
+<script>
+  /* 상단 메뉴가 숨었는지 보고 분류 탭 위치(--fq-top)를 맞춥니다 */
+  (function () {
+    var page = document.getElementById('faqPage');
+    function hook() {
+      var h = document.getElementById('tpHeader');
+      if (!h) return setTimeout(hook, 100);
+      function sync() {
+        var hidden = h.classList.contains('hide-on-scroll');
+        page.style.setProperty('--fq-top', hidden ? '0px' : h.offsetHeight + 'px');
+      }
+      new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', sync);
+      sync();
+    }
+    hook();
+  })();
+</script>
+<script>
+  /* 주소 끝 #질문 으로 들어오면 그 질문을 펼쳐서 보여 주고, 검색창에 쓴 단어가 들어간 질문만 남깁니다 */
+  (function () {
+    var page = document.getElementById('faqPage');
+    var items = [].slice.call(page.querySelectorAll('.fq-cat details'));
+    function openId(id, smooth) {
+      var d = document.getElementById(id);
+      if (!d || d.tagName !== 'DETAILS') return;
+      d.open = true;
+      d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }
+    if (location.hash) setTimeout(function () { openId(location.hash.slice(1)); }, 60);
+    window.addEventListener('hashchange', function () { openId(location.hash.slice(1), true); });
+    [].forEach.call(page.querySelectorAll('[data-open]'), function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.open); openId(a.dataset.open, true); });
+    });
+
+    var input = document.getElementById('fqSearch'), empty = document.getElementById('fqEmpty');
+    items.forEach(function (d) { d._text = d.textContent.replace(/\s+/g, ' ').toLowerCase(); });
+    var timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var shown = 0;
+        page.classList.toggle('is-searching', words.length > 0);
+        items.forEach(function (d) {
+          var ok = words.every(function (w) { return d._text.indexOf(w) > -1; });
+          d.hidden = !ok;
+          if (words.length) d.open = ok && shown < 3; else d.open = false;
+          if (ok) shown++;
+        });
+        [].forEach.call(page.querySelectorAll('.fq-cat'), function (s) {
+          s.hidden = !s.querySelector('details:not([hidden])');
+        });
+        empty.style.display = shown ? 'none' : 'block';
+      }, 150);
+    });
+  })();
+</script>
+<script>
+  /* 지금 보고 있는 분류를 바로가기 줄에 굵게+밑줄로 표시합니다 */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.fq-nav a'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      var nav = document.querySelector('.fq-nav'), line = nav.getBoundingClientRect().bottom + 20, on = -1;
+      secs.forEach(function (s, i) { if (s && s.offsetParent !== null && s.getBoundingClientRect().top <= line) on = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-on', i === on); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
+  })();
+</script>
+</body>
+</html>

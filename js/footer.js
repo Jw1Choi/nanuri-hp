@@ -10,7 +10,7 @@
      - menu3.js 가 먼저 불러온 데이터(window.__nnrSiteMenu)를 같이 씁니다.
      - 파일을 읽지 못하면 아래 기본 메뉴를 그대로 보여줍니다.
      ───────────────────────────────────────────────────────────── */
-  const FOOTER_DEFAULT_MENU = {"version":1,"updatedAt":"","groups":[{"id": "g-about", "label": "나누리 소개", "href": "./about.html", "header": true, "footer": true, "items": [{"id": "m-about", "label": "나누리는", "href": "./about.html", "newTab": false, "header": true, "footer": true}, {"id": "m-ceo", "label": "이사장 인사말", "href": "./ceo.html", "newTab": false, "header": true, "footer": true}, {"id": "m-vision", "label": "비전 & 미션", "href": "./vision.html", "newTab": false, "header": true, "footer": true}, {"id": "m-history", "label": "사업연혁", "href": "./history.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-biz", "label": "주요 사업", "href": "./seoul-gasa.html", "header": true, "footer": true, "items": [{"id": "m-seoul-gasa", "label": "서울형가사서비스", "href": "./seoul-gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gasa", "label": "일반가사특화서비스", "href": "./gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-seoul-housecare", "label": "서울시안심집수리", "href": "./seoul-housecare.html", "newTab": false, "header": true, "footer": true}, {"id": "m-housecare", "label": "일반 집수리/인테리어", "href": "./housecare.html", "newTab": false, "header": true, "footer": true}, {"id": "m-care-repair", "label": "정리수납·생활집수리", "href": "./care-repair.html", "newTab": false, "header": true, "footer": true}, {"id": "m-mapo-care", "label": "마포형 통합돌봄", "href": "./mapo-care.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gasa-edu", "label": "가사관리사 교육", "href": "./gasa-edu.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-apply", "label": "온라인 신청", "href": "./online-program.html", "header": true, "footer": true, "items": [{"id": "m-apply-gasa", "label": "서울형가사서비스", "href": "./35.html", "newTab": false, "header": true, "footer": true}, {"id": "m-apply-housecare", "label": "서울시안심집수리", "href": "./36.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-comm", "label": "소통공간", "href": "./notice.html", "header": true, "footer": true, "items": [{"id": "m-notice", "label": "공지사항", "href": "./notice.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gallery", "label": "갤러리", "href": "./gallary.html", "newTab": false, "header": true, "footer": true}]}]};
+  const FOOTER_DEFAULT_MENU = {"version":1,"updatedAt":"","groups":[{"id": "g-about", "label": "나누리 소개", "href": "./about.html", "header": true, "footer": true, "items": [{"id": "m-about", "label": "나누리는", "href": "./about.html", "newTab": false, "header": true, "footer": true}, {"id": "m-ceo", "label": "이사장 인사말", "href": "./ceo.html", "newTab": false, "header": true, "footer": true}, {"id": "m-vision", "label": "비전 & 미션", "href": "./vision.html", "newTab": false, "header": true, "footer": true}, {"id": "m-history", "label": "사업연혁", "href": "./history.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-biz", "label": "주요 사업", "href": "./seoul-gasa.html", "header": true, "footer": true, "items": [{"id": "m-seoul-gasa", "label": "가사서비스", "href": "./seoul-gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gasa", "label": "특화서비스", "href": "./gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-seoul-housecare", "label": "서울시 집수리", "href": "./seoul-housecare.html", "newTab": false, "header": true, "footer": true}, {"id": "m-mapo-care", "label": "마포형통합돌봄", "href": "./mapo-care.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-apply", "label": "신청·상담 방법", "href": "./online-program.html", "header": true, "footer": true, "items": [{"id": "m-apply-gasa", "label": "서울형가사서비스", "href": "./35.html", "newTab": false, "header": true, "footer": true}, {"id": "m-apply-housecare", "label": "서울시안심집수리", "href": "./36.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-comm", "label": "소통공간", "href": "./notice.html", "header": true, "footer": true, "items": [{"id": "m-notice", "label": "공지사항", "href": "./notice.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gallery", "label": "갤러리", "href": "./gallary.html", "newTab": false, "header": true, "footer": true}]}]};
 
   function siteMenu() {
     if (window.__nnrSiteMenu) return window.__nnrSiteMenu;
@@ -82,7 +82,7 @@ ${items.map((m) => `            <li><a href="${esc(safeHref(m.href))}"${m.newTab
       --line:rgba(255,255,255,.08);
       --glass:rgba(255,255,255,.06);
       --max:1280px;
-      font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-family:var(--nnr-font);
       background:var(--bg);
       color:var(--muted);
       -webkit-font-smoothing:antialiased;
@@ -196,6 +196,9 @@ ${items.map((m) => `            <li><a href="${esc(safeHref(m.href))}"${m.newTab
       font-weight:600;
     }
 
+    #footerElite .policyLinks{ margin-top: 14px; }
+    #footerElite .policyLinks a{ font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; }
+    #footerElite .policyLinks a:hover{ text-decoration: underline; }
     #footerElite .copy{
       margin-top:.6rem;
       font-size:.8rem;
@@ -219,7 +222,7 @@ ${items.map((m) => `            <li><a href="${esc(safeHref(m.href))}"${m.newTab
       width:100%;
       height:48px;
       border:1px solid rgba(255,255,255,.14);
-      border-radius:999px;
+      border-radius:10px;
       background:rgba(255,255,255,.045);
       color:#fff;
       display:flex;
@@ -295,7 +298,7 @@ ${items.map((m) => `            <li><a href="${esc(safeHref(m.href))}"${m.newTab
 
     #footerElite .familyMenu::-webkit-scrollbar-thumb{
       background:rgba(3,59,30,.28);
-      border-radius:999px;
+      border-radius:10px;
     }
 
     #footerElite .familyDropdown.is-open .familyMenu{
@@ -446,7 +449,7 @@ ${items.map((m) => `            <li><a href="${esc(safeHref(m.href))}"${m.newTab
           <span class="meta">대표 : <b>김은주</b></span>
 
           <span class="sep">·</span>
-          <span class="meta">법인등록번호 : <b>270151-0031555</b></span>
+          <span class="meta">사업자등록번호 : <b>239-82-00211</b></span>
           <span class="sep">·</span>
           <span class="meta">주소 : <b>서울시 마포구 동교로 72-1 201호 (합정동, 한영빌딩)</b></span>
         </div>
@@ -459,6 +462,10 @@ ${items.map((m) => `            <li><a href="${esc(safeHref(m.href))}"${m.newTab
 
           <span class="sep">·</span>
           <span class="meta">이메일 : <b><a href="mailto:nnrcoop@naver.com" style="color:#d7dde6;font-size:inherit;">nnrcoop@naver.com</a></b></span>
+        </div>
+
+        <div class="policyLinks">
+          <a href="./privacy-policy.html">개인정보처리방침</a>
         </div>
 
         <div class="copy">

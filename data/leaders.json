@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T08:00:00.000Z",
+  "items": [
+    {
+      "id": "l-ex00001",
+      "group": "가사관리사, 정리수납",
+      "name": "황O준",
+      "age": "50대",
+      "region": "관악구, 서초구, 강남구",
+      "certs": "사회복지사 자격\n요양보호사 자격",
+      "edu": "",
+      "photo": "",
+      "show": true
+    },
+    {
+      "id": "l-ex00002",
+      "group": "가사관리사, 정리수납",
+      "name": "김O숙",
+      "age": "60대",
+      "region": "서울 전체",
+      "certs": "",
+      "edu": "",
+      "photo": "",
+      "show": true
+    },
+    {
+      "id": "l-ex00003",
+      "group": "가사관리사, 정리수납",
+      "name": "정O희",
+      "age": "60대",
+      "region": "마포구, 은평구",
+      "certs": "",
+      "edu": "",
+      "photo": "",
+      "show": true
+    },
+    {
+      "id": "l-ex00004",
+      "group": "가사관리사",
+      "name": "노O희",
+      "age": "60대",
+      "region": "강서구, 구로구, 양천구",
+      "certs": "",
+      "edu": "",
+      "photo": "",
+      "show": true
+    },
+    {
+      "id": "l-ex00005",
+      "group": "정리수납",
+      "name": "조O연",
+      "age": "50대",
+      "region": "서울 전체",
+      "certs": "",
+      "edu": "",
+      "photo": "",
+      "show": true
+    }
+  ]
+}

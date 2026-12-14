@@ -1,7 +1,7 @@
 /* =========================================================================
-   TP 통합 스크립트 (메뉴 + 간편신청 플로팅)
+   TP 통합 스크립트 (메뉴 + 플로팅 퀵메뉴)
    - #menu_navi 요소에 상단 네비게이션을 자동 마운트
-   - body 끝에 간편신청 플로팅 섹션을 자동 마운트 (Supabase 접수)
+   - body 끝에 플로팅 퀵메뉴(전화문의·회사소개서·TOP)를 자동 마운트
    - 이 파일 하나만 <script src="..."></script> 로 넣으면 동작합니다.
    ========================================================================= */
 (function () {
@@ -13,7 +13,7 @@
         - 마지막으로 받은 메뉴는 브라우저에 저장해 두었다가 다음 방문 때 바로 그립니다.
         - footer.js 와 같은 데이터를 함께 씁니다 (window.__nnrSiteMenu)
      ======================================================================= */
-  var TP_DEFAULT_MENU = {"version":1,"updatedAt":"","groups":[{"id": "g-about", "label": "나누리 소개", "href": "./about.html", "header": true, "footer": true, "items": [{"id": "m-about", "label": "나누리는", "href": "./about.html", "newTab": false, "header": true, "footer": true}, {"id": "m-ceo", "label": "이사장 인사말", "href": "./ceo.html", "newTab": false, "header": true, "footer": true}, {"id": "m-vision", "label": "비전 & 미션", "href": "./vision.html", "newTab": false, "header": true, "footer": true}, {"id": "m-history", "label": "사업연혁", "href": "./history.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-biz", "label": "주요 사업", "href": "./seoul-gasa.html", "header": true, "footer": true, "items": [{"id": "m-seoul-gasa", "label": "서울형가사서비스", "href": "./seoul-gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gasa", "label": "일반가사특화서비스", "href": "./gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-seoul-housecare", "label": "서울시안심집수리", "href": "./seoul-housecare.html", "newTab": false, "header": true, "footer": true}, {"id": "m-housecare", "label": "일반 집수리/인테리어", "href": "./housecare.html", "newTab": false, "header": true, "footer": true}, {"id": "m-care-repair", "label": "정리수납·생활집수리", "href": "./care-repair.html", "newTab": false, "header": true, "footer": true}, {"id": "m-mapo-care", "label": "마포형 통합돌봄", "href": "./mapo-care.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gasa-edu", "label": "가사관리사 교육", "href": "./gasa-edu.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-apply", "label": "온라인 신청", "href": "./online-program.html", "header": true, "footer": true, "items": [{"id": "m-apply-gasa", "label": "서울형가사서비스", "href": "./35.html", "newTab": false, "header": true, "footer": true}, {"id": "m-apply-housecare", "label": "서울시안심집수리", "href": "./36.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-comm", "label": "소통공간", "href": "./notice.html", "header": true, "footer": true, "items": [{"id": "m-notice", "label": "공지사항", "href": "./notice.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gallery", "label": "갤러리", "href": "./gallary.html", "newTab": false, "header": true, "footer": true}]}]};
+  var TP_DEFAULT_MENU = {"version":1,"updatedAt":"","groups":[{"id": "g-about", "label": "나누리 소개", "href": "./about.html", "header": true, "footer": true, "items": [{"id": "m-about", "label": "나누리는", "href": "./about.html", "newTab": false, "header": true, "footer": true}, {"id": "m-ceo", "label": "이사장 인사말", "href": "./ceo.html", "newTab": false, "header": true, "footer": true}, {"id": "m-vision", "label": "비전 & 미션", "href": "./vision.html", "newTab": false, "header": true, "footer": true}, {"id": "m-history", "label": "사업연혁", "href": "./history.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-biz", "label": "주요 사업", "href": "./seoul-gasa.html", "header": true, "footer": true, "items": [{"id": "m-seoul-gasa", "label": "가사서비스", "href": "./seoul-gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gasa", "label": "특화서비스", "href": "./gasa.html", "newTab": false, "header": true, "footer": true}, {"id": "m-seoul-housecare", "label": "서울시 집수리", "href": "./seoul-housecare.html", "newTab": false, "header": true, "footer": true}, {"id": "m-mapo-care", "label": "마포형통합돌봄", "href": "./mapo-care.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-apply", "label": "신청·상담 방법", "href": "./online-program.html", "header": true, "footer": true, "items": [{"id": "m-apply-gasa", "label": "서울형가사서비스", "href": "./35.html", "newTab": false, "header": true, "footer": true}, {"id": "m-apply-housecare", "label": "서울시안심집수리", "href": "./36.html", "newTab": false, "header": true, "footer": true}]}, {"id": "g-comm", "label": "소통공간", "href": "./notice.html", "header": true, "footer": true, "items": [{"id": "m-notice", "label": "공지사항", "href": "./notice.html", "newTab": false, "header": true, "footer": true}, {"id": "m-gallery", "label": "갤러리", "href": "./gallary.html", "newTab": false, "header": true, "footer": true}]}]};
 
   function nnrSiteMenu() {
     if (window.__nnrSiteMenu) return window.__nnrSiteMenu;
@@ -55,18 +55,61 @@
     var nav = '', drop = '', mobile = '';
     groups.forEach(function (g, i) {
       var items = (g.items || []).filter(function (m) { return m && m.header !== false; });
-      nav += '  <div class="tp-nav__item" data-menu="' + i + '"><a href="' + tpEsc(tpHref(g.href)) + '" class="tp-nav__link">' + tpEsc(g.label) + '</a></div>\n';
+      nav += '  <div class="tp-nav__item" data-menu="' + i + '" data-gid="' + tpEsc(g.id || '') + '"><a href="' + tpEsc(tpHref(g.href)) + '" class="tp-nav__link">' + tpEsc(g.label) + '</a></div>\n';
       drop += '      <div class="tp-dropdown__col" data-col="' + i + '">\n' + items.map(function (m) {
         return '        <a href="' + tpEsc(tpHref(m.href)) + '" class="tp-dropdown__link"' + tpTarget(m) + '>' + tpEsc(m.label) + '</a>\n';
       }).join('') + '      </div>\n';
-      var subs = items.length ? items : [{ label: g.label, href: g.href }];
+      var subs = items.length ? items.slice() : [{ label: g.label, href: g.href }];
+      /* 상위 메뉴 페이지가 하위 첫 항목과 다르면 모바일에서도 갈 수 있도록 '전체 보기'를 맨 위에 둡니다 */
+      var gHref = tpHref(g.href);
+      if (items.length && gHref !== '#' && !items.some(function (m) { return tpHref(m.href) === gHref; })) {
+        subs.unshift({ label: g.label + ' 전체 보기', href: g.href, isAll: true });
+      }
       mobile += '<div class="tp-mobile-nav__item">\n'
         + '  <button class="tp-mobile-nav__link" data-mobile="' + i + '" type="button"><span>' + tpEsc(g.label) + '</span>' + TP_ARROW + '</button>\n'
         + '  <div class="tp-mobile-sub" data-mobile-sub="' + i + '">\n' + subs.map(function (m) {
-          return '    <a href="' + tpEsc(tpHref(m.href)) + '" class="tp-mobile-sub__link"' + tpTarget(m) + '>' + tpEsc(m.label) + '</a>\n';
+          return '    <a href="' + tpEsc(tpHref(m.href)) + '" class="tp-mobile-sub__link' + (m.isAll ? ' tp-mobile-sub__link--all' : '') + '"' + tpTarget(m) + '>' + tpEsc(m.label) + '</a>\n';
         }).join('') + '  </div>\n</div>\n';
     });
+    /* 드롭다운 왼쪽 빈 곳: 마우스를 올린 메뉴의 짧은 소개 */
+    drop += '      <div class="tp-dropdown__intro" id="tpDropdownIntro" aria-hidden="true">\n'
+      + '        <span class="tp-dropdown__intro-eyebrow"></span>\n'
+      + '        <strong class="tp-dropdown__intro-title"></strong>\n'
+      + '        <p class="tp-dropdown__intro-desc"></p>\n'
+      + '      </div>\n';
     return { nav: nav, drop: drop, mobile: mobile };
+  }
+
+  /* 메뉴 소개 문구 — 페이지 파일 이름 기준. 목록에 없는 메뉴는 이름만 보여 줍니다 */
+  var TP_MENU_INTRO = {
+    'about.html': '마포구를 중심으로 가사서비스, 청소·소독, 정리수납, 집수리를 함께 제공하는 사회적협동조합입니다.',
+    'ceo.html': '나누리사회적협동조합 이사장의 인사말을 전합니다.',
+    'vision.html': '나누리가 지향하는 비전과 미션, 함께 지켜 가는 가치를 소개합니다.',
+    'history.html': '2018년 창립 이후 나누리가 걸어온 사업 연혁입니다.',
+    'seoul-gasa.html': '3시간 기본 가사서비스와 서울형 바우처 이용, 요금, 나누리 관리사 팀을 소개합니다.',
+    'gasa.html': '정리수납, 장난감 정리 등 특화서비스의 내용과 요금을 안내합니다.',
+    'seoul-housecare.html': '노후 저층주택 수리비를 서울시가 공사비의 50~80%, 최대 1,200만원까지 보조하는 사업과 일반 집수리를 안내합니다.',
+    'mapo-care.html': '마포형 돌봄의 가사지원, 이동지원, 튼튼주거지원 대상과 비용, 이용 절차를 안내합니다.',
+    '35.html': '서울형 가사서비스 바우처로 신청하는 방법과 요금표, 결제 방법을 안내합니다.',
+    '36.html': '서울시 안심집수리 보조사업 상담을 신청합니다. 지원 대상 확인부터 서류, 시공까지 함께합니다.',
+    'notice.html': '사업 안내, 모집 공고, 나누리 소식을 전해 드립니다.',
+    'gallary.html': '안심집수리, 가사서비스, 교육, 나눔 현장의 사진을 모았습니다.',
+    'online-program.html': '가사서비스는 예약 사이트로, 안심집수리는 전화 상담으로 신청하는 방법을 안내합니다.'
+  };
+  var TP_GROUP_INTRO = {
+    'g-about': '나누리사회적협동조합이 어떤 곳인지, 걸어온 길과 함께하는 사람들을 소개합니다.',
+    'g-biz': '가사서비스, 특화서비스, 서울시 집수리, 마포형통합돌봄까지 나누리가 하는 일을 소개합니다.',
+    'g-apply': '가사서비스는 예약 사이트로, 안심집수리는 전화 상담으로 신청하는 방법을 안내합니다.',
+    'g-comm': '나누리의 공지사항과 현장 사진을 확인할 수 있습니다.',
+    '나누리 소개': 'g-about', '주요 사업': 'g-biz', '온라인 신청': 'g-apply', '신청·상담 방법': 'g-apply', '신청 상담 방법': 'g-apply', '소통공간': 'g-comm'
+  };
+  function tpPageKey(href) {
+    var h = String(href || '').split('#')[0].split('?')[0];
+    return h.substring(h.lastIndexOf('/') + 1).toLowerCase();
+  }
+  function tpGroupIntro(gid, label) {
+    var key = (gid && /^g-/.test(gid) && TP_GROUP_INTRO[gid]) ? gid : TP_GROUP_INTRO[String(label || '').trim()];
+    return (key && TP_GROUP_INTRO[key]) || '';
   }
 
   function buildMenuTemplate(menu) {
@@ -86,18 +129,13 @@
 
 <header class="tp-header" id="tpHeader">
   <div class="tp-header__inner">
-    <a href="./index.html" class="tp-logo" aria-label="TP Home">
-      <img src="./img/logo-w.png" alt="TP Logo">
+    <a href="./index.html" class="tp-logo" aria-label="나누리사회적협동조합 홈">
+      <img src="./img/logo-w.png" alt="나누리사회적협동조합">
     </a>
 
 <nav class="tp-nav" id="tpNav">
 __TP_NAV__
 </nav>
-
-<div class="tp-lang">
-  <!-- <button class="tp-lang__btn active" type="button">KOR</button>
-  <button class="tp-lang__btn" type="button">ENG</button> -->
-</div>
 
 <button class="tp-hamburger" id="tpHamburger" type="button" aria-label="메뉴 열기">
   <span class="tp-hamburger__line"></span>
@@ -118,8 +156,8 @@ __TP_DROP__
 
 <div class="tp-mobile-menu" id="tpMobileMenu">
   <div class="tp-mobile-header">
-    <a href="./index.html" class="tp-mobile-header__logo" aria-label="TP Home">
-      <img src="./img/logo-w.png" alt="TP Logo">
+    <a href="./index.html" class="tp-mobile-header__logo" aria-label="나누리사회적협동조합 홈">
+      <img src="./img/logo-w.png" alt="나누리사회적협동조합">
     </a>
 
 <button class="tp-mobile-close" id="tpMobileClose" type="button" aria-label="메뉴 닫기">
@@ -134,17 +172,12 @@ __TP_DROP__
   <div class="tp-mobile-nav">
 __TP_MOBILE__
   </div>
-
-  <div class="tp-mobile-lang">
-    <button class="tp-mobile-lang__btn active" type="button">KOR</button>
-    <button class="tp-mobile-lang__btn" type="button">ENG</button>
-  </div>
 </div>
 </section>
 `;
 
   /* =======================================================================
-     2. 간편신청 플로팅 템플릿 (Supabase 버전)
+     2. 플로팅 퀵메뉴 템플릿 (전화문의 · 회사소개서 · TOP)
         - 마크업 / 스타일은 원본 그대로
         - 원본의 <script> 두 블록은 아래 JS 로직으로 이관
      ======================================================================= */
@@ -155,29 +188,37 @@ __TP_MOBILE__
   <div class="cf-floating" id="cfFloating">
     <!-- 퀵 패널 : 위아래(세로)로 펼쳐짐 -->
     <div class="cf-quick-panel" id="cfQuickPanel">
-      <!-- 간편신청 : 퀵 패널 안으로 이동 (id 유지 → 기존 팝업 스크립트 그대로 동작) -->
-      <button type="button" class="cf-quick-link" id="cfReserveBtn" aria-label="간편 신청">
-        <span class="cf-quick-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M4.75 19.25h4.5l9.1-9.1-4.5-4.5-9.1 9.1v4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M12.9 6.6l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="cf-quick-text">간편신청</span>
-      </button>
-
       <a href="tel:02-6348-0851" class="cf-quick-link">
         <span class="cf-quick-icon">
           <svg viewBox="0 0 24 24" fill="none">
-            <path d="M6.7 5.75a2.2 2.2 0 0 1 3.1 0l1.36 1.36a2.2 2.2 0 0 1 0 3.11l-.72.72a13.3 13.3 0 0 0 2.62 2.62l.72-.72a2.2 2.2 0 0 1 3.11 0l1.36 1.36a2.2 2.2 0 0 1 0 3.1l-.68.68c-.77.77-1.92 1.08-2.98.8-2.36-.62-4.85-2.24-6.97-4.36-2.12-2.12-3.74-4.61-4.36-6.97-.28-1.06.03-2.21.8-2.98l.68-.68Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="cf-quick-text">전화문의</span>
       </a>
+      <a href="./faq.html" class="cf-quick-link">
+        <span class="cf-quick-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5v.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="16.4" r=".9" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="cf-quick-text">자주하는<br>질문</span>
+      </a>
+      <a href="https://drive.google.com/file/d/1N6bvCyIvZSIHTwDyIcachBlc2wIsOlyy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cf-quick-link" aria-label="회사소개서 보기 (새 창)">
+        <span class="cf-quick-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 4.75h7.5L19.25 9.5V18A2.25 2.25 0 0 1 17 20.25H7A2.25 2.25 0 0 1 4.75 18V7A2.25 2.25 0 0 1 7 4.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M14.5 4.75V9.5h4.75M8.5 12.25h7M8.5 15.25h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="cf-quick-text">회사소개서</span>
+      </a>
     </div>
 
 <!-- 퀵메뉴 버튼 -->
-<button type="button" class="cf-btn cf-btn-quick" id="cfQuickBtn" aria-label="퀵메뉴">
+<button type="button" class="cf-btn cf-btn-quick" id="cfQuickBtn" aria-label="도우미 메뉴 열기">
   <span class="cf-btn-icon">
     <svg class="cf-icon-menu" viewBox="0 0 24 24" fill="none">
       <path d="M13.2 3.8 6.9 12h4.35l-.45 8.2L17.1 12h-4.2l.3-8.2Z" fill="currentColor"/>
@@ -186,20 +227,11 @@ __TP_MOBILE__
       <path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
     </svg>
   </span>
-  <span class="cf-btn-label">QUICK</span>
+  <span class="cf-btn-label">도우미</span>
+  <span class="cf-helper" aria-hidden="true"><img class="cf-helper-img" src="./img/helper-icon-v2.png" alt="" width="88" height="103"><svg class="cf-face" viewBox="0 0 727 853" aria-hidden="true"><g class="f-wink"><ellipse cx="472" cy="352" rx="40" ry="42" fill="#9aba94"/><path d="M448 352q24 22 48 0" fill="none" stroke="#074e30" stroke-width="12" stroke-linecap="round"/></g><g class="f-happy"><ellipse cx="281" cy="352" rx="40" ry="42" fill="#9aba94"/><ellipse cx="472" cy="352" rx="40" ry="42" fill="#9aba94"/><path d="M262 334l34 18-34 18" fill="none" stroke="#074e30" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M491 334l-34 18 34 18" fill="none" stroke="#074e30" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g><g class="f-wow"><ellipse cx="281" cy="352" rx="40" ry="42" fill="#9aba94"/><ellipse cx="472" cy="352" rx="40" ry="42" fill="#9aba94"/><rect x="304" y="384" width="146" height="70" rx="30" fill="#9aba94"/><circle cx="283" cy="340" r="22" fill="#074e30"/><circle cx="474" cy="340" r="22" fill="#074e30"/><circle cx="289" cy="332" r="6" fill="#fff"/><circle cx="480" cy="332" r="6" fill="#fff"/><path d="M346 404q30-6 60 0q4 36-30 40q-34-4-30-40z" fill="#074e30"/></g></svg></span>
 </button>
 
-<!-- 회사소개서 버튼 (기존 간편신청 자리) -->
-<a class="cf-btn cf-btn-reserve" id="cfBrochureBtn" href="https://drive.google.com/file/d/1N6bvCyIvZSIHTwDyIcachBlc2wIsOlyy/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="회사소개서 보기 (새 창)">
-  <span class="cf-btn-icon">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="M7 4.75h7.5L19.25 9.5V18A2.25 2.25 0 0 1 17 20.25H7A2.25 2.25 0 0 1 4.75 18V7A2.25 2.25 0 0 1 7 4.75Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M14.5 4.75V9.5h4.75" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M8.5 12.25h7M8.5 15.25h7M8.5 18.25h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>
-  </span>
-  <span class="cf-btn-label">회사소개서</span>
-</a>
+<!-- 회사소개서 버튼은 2026-12-10 도우미 안으로 옮김 -->
 
 <!-- TOP 버튼 -->
 <button type="button" class="cf-btn cf-btn-top" id="cfTopBtn" aria-label="맨 위로 이동">
@@ -215,190 +247,19 @@ __TP_MOBILE__
 
   </div>
 
-  <!-- 예약 팝업 -->
-
-  <div class="cf-modal" id="cfModal" aria-hidden="true">
-    <div class="cf-modal-dim"></div>
-
-<div class="cf-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cfModalTitle">
-  <button type="button" class="cf-modal-close" id="cfModalClose" aria-label="닫기">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </button>
-
-  <div class="cf-modal-head">
-    <!-- <p class="cf-modal-kicker">CHANEL-INSPIRED APPOINTMENT</p> -->
-    <h2 class="cf-modal-title" id="cfModalTitle">간편 신청</h2>
-    <p class="cf-modal-desc">
-      신청 내용을 남겨주시면 빠르게 확인 후 연락드리겠습니다.
-    </p>
-  </div>
-
-  <form
-    id="cfReserveForm"
-    class="cf-form"
-    novalidate
-    autocomplete="on"
-  >
-    <input type="hidden" id="cfSource" value="간편 신청">
-    <!--
-      페이지별 접수 위치 설정용 숨김값
-
-      각 페이지에서 jQuery로 아래처럼 지정하세요.
-      form.reset() 이후에도 값이 유지되도록 .val()과 .attr()을 함께 사용합니다.
-
-      <script>
-        $(function(){
-          $('#cfReceptionLocation')
-            .val('메인 페이지')
-            .attr('value', '메인 페이지');
-        });
-      <\/script>
-
-      또는 전역 헬퍼를 사용할 수 있습니다.
-      <script>
-        $(function(){
-          window.cfSetReceptionLocation('메인 페이지');
-        });
-      <\/script>
-    -->
-    <input type="hidden" id="cfReceptionLocation" value="">
-
-    <!-- 자동화 스팸 방지용 허니팟: 사용자는 입력하지 않습니다. -->
-    <input
-      type="text"
-      id="cfWebsite"
-      name="website"
-      tabindex="-1"
-      autocomplete="off"
-      aria-hidden="true"
-      class="cf-honeypot"
-    >
-
-    <div class="cf-field">
-      <label class="cf-label" for="cfName">성함</label>
-      <input
-        type="text"
-        id="cfName"
-        name="name" autocomplete="name"
-        placeholder="성함을 입력해주세요"
-        maxlength="20"
-        required
-      >
-    </div>
-
-    <div class="cf-field">
-      <label class="cf-label" for="cfPhone">연락처</label>
-      <input
-        type="tel"
-        id="cfPhone"
-        name="phone" autocomplete="tel" inputmode="numeric"
-        placeholder="연락처를 입력해주세요"
-        maxlength="13"
-        required
-      >
-    </div>
-
-    <div class="cf-field">
-      <label class="cf-label" for="cfCategory">상담 분야</label>
-      <div class="cf-select-wrap">
-        <select id="cfCategory" name="category" required>
-          <option value="">상담 분야를 선택해주세요</option>
-          <option value="서울형 가사서비스">서울형 가사서비스</option>
-          <option value="일반 가사 · 정리수납">일반 가사 · 정리수납</option>
-          <option value="서울시 안심집수리">서울시 안심집수리</option>
-          <option value="일반 집수리 · 인테리어">일반 집수리 · 인테리어</option>
-          <option value="마포형 통합돌봄">마포형 통합돌봄</option>
-          <option value="가사관리사 교육 · 채용">가사관리사 교육 · 채용</option>
-          <option value="기타 문의">기타 문의</option>
-        </select>
-        <span class="cf-select-arrow">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M6.75 9.75 12 15l5.25-5.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </div>
-    </div>
-
-    <div class="cf-checks">
-      <div class="cf-check-line">
-        <label class="cf-check">
-          <input type="checkbox" id="cfAgreePrivacy" required>
-          <span class="cf-check-box"></span>
-          <span class="cf-check-text">개인정보 수집 및 이용에 동의합니다.</span>
-        </label>
-        <a href="/privacy-policy.html" class="cf-privacy-link" id="cfPrivacyLink">자세히보기</a>
-      </div>
-    </div>
-
-    <button type="submit" class="cf-submit-btn" id="cfSubmitBtn">신청하기</button>
-
-    <!-- Supabase 접수 실패 시 오류코드와 확인 정보를 표시합니다. -->
-    <div class="cf-submit-error" id="cfSubmitError" role="alert" aria-live="polite" hidden>
-      <strong class="cf-submit-error-title">신청 접수 오류</strong>
-      <p class="cf-submit-error-message" id="cfSubmitErrorMessage"></p>
-      <dl class="cf-submit-error-details">
-        <div><dt>오류코드</dt><dd id="cfSubmitErrorCode">-</dd></div>
-        <div><dt>확인 ID</dt><dd id="cfSubmitErrorRequestId">-</dd></div>
-      </dl>
-      <details class="cf-submit-error-technical" id="cfSubmitErrorTechnicalWrap">
-        <summary>기술 오류 상세보기</summary>
-        <pre id="cfSubmitErrorTechnical"></pre>
-      </details>
-    </div>
-  </form>
-</div>
-
-  </div>
-
-  <!-- 개인정보 팝업 -->
-
-  <div class="cf-privacy-modal" id="cfPrivacyModal" aria-hidden="true">
-    <div class="cf-privacy-dim" id="cfPrivacyDim"></div>
-
-<div class="cf-privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="cfPrivacyTitle">
-  <button type="button" class="cf-privacy-close" id="cfPrivacyClose" aria-label="개인정보 팝업 닫기">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </button>
-
-  <div class="cf-privacy-head">
-    <p class="cf-privacy-kicker">PRIVACY POLICY</p>
-    <h3 class="cf-privacy-title" id="cfPrivacyTitle">개인정보 수집 및 이용 동의</h3>
-  </div>
-
-  <div class="cf-privacy-content">
-    <div class="cf-privacy-item">
-      <h4>1. 수집 항목</h4>
-      <p>성함, 연락처, 상담 분야</p>
-    </div>
-
-    <div class="cf-privacy-item">
-      <h4>2. 수집 및 이용 목적</h4>
-      <p>상담 신청 접수, 문의 응대, 예약 진행 및 서비스 안내를 위한 연락</p>
-    </div>
-
-    <div class="cf-privacy-item">
-      <h4>3. 보유 및 이용 기간</h4>
-      <p>수집일로부터 3개월 보관 후 파기합니다. 단, 관련 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관할 수 있습니다.</p>
-    </div>
-
-    <div class="cf-privacy-item">
-      <h4>4. 동의 거부 권리</h4>
-      <p>이용자는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있으며, 동의 거부 시 상담 신청 및 예약 진행이 제한될 수 있습니다.</p>
-    </div>
-  </div>
-</div>
-
-  </div>
+  <!-- 휴대폰 하단 고정 상담 바 (2026-12-09 추가, 768px 이하에서만 보임) -->
+  <nav class="cf-mbar" aria-label="빠른 상담">
+    <a class="cf-mbar-call" href="tel:02-6348-0851" data-faq-first>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>전화 상담 02-6348-0851</span>
+    </a>
+  </nav>
 
   <style>
     #chanelFloatingSection{
       position:relative;
       z-index:100;
-      font-family:"Helvetica Neue","Pretendard","Noto Sans KR",sans-serif;
+      font-family:var(--nnr-font);
     }
 
     #chanelFloatingSection *{
@@ -431,6 +292,13 @@ __TP_MOBILE__
       align-items:flex-end;
       gap:14px;
       transition:transform .35s ease, opacity .3s ease;
+    }
+
+    /* 모바일 메뉴가 열려 있는 동안에는 플로팅 버튼을 숨깁니다 */
+    html.nnr-menu-open #chanelFloatingSection .cf-floating{
+      opacity:0 !important;
+      visibility:hidden;
+      pointer-events:none !important;
     }
 
     /* 아래로 스크롤 시 오른쪽으로 숨김 */
@@ -555,7 +423,7 @@ __TP_MOBILE__
     #chanelFloatingSection .cf-quick-panel{
       position:absolute;
       right:0;
-      bottom:294px;
+      bottom:194px;
       top:auto;
       min-width:unset;
       max-width:none;
@@ -685,7 +553,7 @@ __TP_MOBILE__
       overflow:auto;
       background:#fff;
       color:#111;
-      border-radius:24px;
+      border-radius:20px;
       border:1px solid rgba(17,17,17,.06);
       box-shadow:
         0 40px 90px rgba(0,0,0,.22),
@@ -1052,7 +920,7 @@ __TP_MOBILE__
       overflow:auto;
       background:#fff;
       color:#111;
-      border-radius:24px;
+      border-radius:20px;
       border:1px solid rgba(17,17,17,.06);
       box-shadow:
         0 40px 90px rgba(0,0,0,.22),
@@ -1302,414 +1170,88 @@ __TP_MOBILE__
         max-height:calc(110dvh - 100px);
       }
     }
+    /* 2026-12-10: 도우미 메뉴판·TOP 버튼 = 상단 메뉴와 같은 초록 바탕 + 연한 초록 글씨·아이콘, 테두리 없음 */
+    #chanelFloatingSection .cf-quick-panel{background:#025a00;border:0;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.22);padding:8px;gap:4px;}
+    #chanelFloatingSection .cf-quick-link{color:#d4e8cd;min-height:78px;border-radius:16px;}
+    #chanelFloatingSection .cf-quick-link + .cf-quick-link{border-top:1px solid rgba(212,232,205,.18);border-radius:0 0 16px 16px;}
+    #chanelFloatingSection .cf-quick-link:hover{background:rgba(255,255,255,.08);transform:none;}
+    #chanelFloatingSection .cf-quick-icon{width:34px;height:34px;border-radius:50%;background:rgba(212,232,205,.16);}
+    #chanelFloatingSection .cf-quick-icon svg{width:18px;height:18px;color:#d4e8cd;}
+    #chanelFloatingSection .cf-quick-text{color:#d4e8cd;font-size:12.5px;font-weight:800;}
+    #chanelFloatingSection .cf-btn-top{width:58px;height:58px;gap:3px;background:#025a00;color:#d4e8cd;border:0;border-radius:18px;box-shadow:0 6px 14px rgba(0,0,0,.2);align-self:center;}
+    #chanelFloatingSection .cf-btn-top .cf-btn-icon,#chanelFloatingSection .cf-btn-top .cf-btn-icon svg{width:20px;height:20px;}
+    #chanelFloatingSection .cf-btn-top .cf-btn-label{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#d4e8cd;}
+    #chanelFloatingSection .cf-btn-top:hover{background:#037000;}
+    /* 2026-12-10: 초록 바탕 글씨 깨끗한 흰색 */
+    #chanelFloatingSection .cf-mbar a{color:#fff;font-weight:800;text-shadow:none;}
+    /* 2026-12-10: 도우미 버튼 = 집 캐릭터 그림 (PC). 그림 안에 '도우미' 글씨가 있어 기존 글자·번개 아이콘은 숨김
+       가끔(약 7초마다) 몸을 살짝 흔들며 오른쪽 눈으로 윙크합니다. 움직임 줄이기 설정이면 멈춤 */
+    #chanelFloatingSection .cf-helper{display:none;}
+    @media (min-width:769px){
+      #chanelFloatingSection #cfQuickBtn{width:88px;height:auto;background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0;outline:none;}
+      #chanelFloatingSection #cfQuickBtn:focus-visible .cf-helper{outline:2px solid #fff;outline-offset:4px;border-radius:8px;}
+      #chanelFloatingSection .cf-quick-panel{bottom:216px;right:1px;}
+      #chanelFloatingSection #cfQuickBtn .cf-btn-icon,
+      #chanelFloatingSection #cfQuickBtn .cf-btn-label{display:none;}
+      #chanelFloatingSection .cf-helper{display:block;position:relative;width:88px;transform-origin:50% 92%;animation:cfHelperWave 5s ease-in-out 2s infinite;}
+      #chanelFloatingSection .cf-helper-img{display:block;width:88px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));transition:transform .2s ease;}
+      #chanelFloatingSection #cfQuickBtn:hover .cf-helper-img,#chanelFloatingSection #cfQuickBtn:hover .cf-face{transform:translateY(-3px);}
+      #chanelFloatingSection .cf-floating.open .cf-helper{animation:none;}
+      #chanelFloatingSection .cf-floating.open .cf-face .f-wink{animation:none;opacity:0;}
+      /* 표정 레이어: 평소엔 가끔 윙크, 마우스 올리면 >< , 누르면 입 벌리고 위를 봄 */
+      #chanelFloatingSection .cf-face{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;transition:transform .2s ease;}
+      #chanelFloatingSection .cf-face g{opacity:0;}
+      #chanelFloatingSection .cf-face .f-wink{animation:cfHelperWink 5s linear 2s infinite;}
+      #chanelFloatingSection #cfQuickBtn:hover .cf-face .f-wink,
+      #chanelFloatingSection #cfQuickBtn.is-wow .cf-face .f-wink{animation:none;opacity:0;}
+      #chanelFloatingSection #cfQuickBtn:hover .cf-face .f-happy{opacity:1;}
+      #chanelFloatingSection #cfQuickBtn.is-wow .cf-face .f-happy{opacity:0;}
+      #chanelFloatingSection #cfQuickBtn.is-wow .cf-face .f-wow{opacity:1;}
+      #chanelFloatingSection #cfQuickBtn.is-wow .cf-helper{animation:cfHelperHop .5s ease-out;}
+      @keyframes cfHelperHop{0%{transform:translateY(0)}40%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+      @keyframes cfHelperWave{
+        0%,80%,100%{transform:rotate(0);}
+        83%{transform:rotate(-6deg);}
+        86%{transform:rotate(5deg);}
+        89%{transform:rotate(-4deg);}
+        92%{transform:rotate(2deg);}
+        95%{transform:rotate(0);}
+      }
+      @keyframes cfHelperWink{0%,83%{opacity:0;}84%,92%{opacity:1;}93%,100%{opacity:0;}}
+      @media (prefers-reduced-motion: reduce){
+        #chanelFloatingSection .cf-helper,#chanelFloatingSection .cf-face .f-wink{animation:none;}
+      }
+    }
+    /* 2026-12-10: QUICK → 한국어 "도우미" (글자 간격 없이) */
+    #chanelFloatingSection #cfQuickBtn .cf-btn-label{letter-spacing:0;font-size:12px;}
+    /* ===== 휴대폰 하단 고정 상담 바 (2026-12-09) ===== */
+    #chanelFloatingSection .cf-mbar{display:none;}
+    @media (max-width:768px){
+      #chanelFloatingSection .cf-mbar{
+        position:fixed;left:0;right:0;bottom:0;z-index:9998;
+        display:flex;background:#fff;
+        border-top:1px solid var(--nnr-line,#e5e7eb);
+        box-shadow:0 -4px 12px rgba(0,0,0,.08);
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      #chanelFloatingSection .cf-mbar a{
+        flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+        height:56px;text-decoration:none;background:var(--nnr-green-700,#025a00);color:#fff;
+        font-size:16px;font-weight:700;letter-spacing:-0.01em;
+      }
+      #chanelFloatingSection .cf-mbar svg{width:20px;height:20px;}
+      html.nnr-menu-open #chanelFloatingSection .cf-mbar{display:none;}
+      /* 바가 있으니 QUICK·회사소개서는 숨기고 TOP 버튼만 바 위로 올립니다 */
+      #chanelFloatingSection .cf-btn-quick,
+      #chanelFloatingSection .cf-btn-reserve,
+      #chanelFloatingSection .cf-quick-panel{display:none !important;}
+      #chanelFloatingSection .cf-floating{bottom:calc(70px + env(safe-area-inset-bottom));right:14px;}
+      html.nnr-has-mbar body{padding-bottom:calc(56px + env(safe-area-inset-bottom));}
+    }
   </style>
 
 </section>
 `;
-
-  /* =======================================================================
-     3. Supabase 설정
-        1) Project URL
-        2) Publishable key(sb_publishable_...) 또는 legacy anon key
-        ※ secret/service_role 키는 절대 브라우저 코드에 넣지 마세요.
-     ======================================================================= */
-  const SUPABASE_URL = 'https://yiuioprceyuybwkgxmrm.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpdWlvcHJjZXl1eWJ3a2d4bXJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NDM1MDIsImV4cCI6MjA5NDMxOTUwMn0.SkkBCH9avPMZu-LeBtdOh5zsppcRMvbnilj38CkHEZs';
-  const SUPABASE_TABLE = 'quick_applications';
-
-  /* true면 화면에 Supabase의 code/message/details/hint를 표시합니다.
-     원인 파악이 끝난 뒤 false로 변경하면 사용자에게는 간단한 코드만 표시됩니다. */
-  const SUPABASE_DEBUG_MODE = true;
-
-  /* 원본 HTML의 <script src="..."> 두 줄을 JS 로더로 대체 */
-  const SUPABASE_CDN_PRIMARY = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-  const SUPABASE_CDN_FALLBACK = 'https://unpkg.com/@supabase/supabase-js@2';
-
-  let supabaseClient = null;
-  let supabaseLibraryPromise = null;
-
-  function createUuid(){
-    if(window.crypto && typeof window.crypto.randomUUID === 'function'){
-      return window.crypto.randomUUID();
-    }
-
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){
-      const r = Math.random() * 16 | 0;
-      const v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
-    });
-  }
-
-  function createLocalError(localCode, message, extra){
-    const error = new Error(message);
-    error.localCode = localCode;
-    if(extra && typeof extra === 'object'){
-      Object.keys(extra).forEach(function(key){
-        error[key] = extra[key];
-      });
-    }
-    return error;
-  }
-
-  function cleanTrackingValue(value, maxLength){
-    const cleaned = String(value || '').trim();
-    return cleaned ? cleaned.slice(0, maxLength || 2000) : null;
-  }
-
-  function getUtmTracking(){
-    const params = new URLSearchParams(window.location.search || '');
-
-    const values = {
-      referral_id:cleanTrackingValue(params.get('referral_id'), 300),
-      utm_id:cleanTrackingValue(params.get('utm_id'), 300),
-      utm_content:cleanTrackingValue(params.get('utm_content'), 300),
-      ref:cleanTrackingValue(params.get('ref'), 300),
-      utm_source:cleanTrackingValue(params.get('utm_source'), 300),
-      utm_medium:cleanTrackingValue(params.get('utm_medium'), 300),
-      utm_campaign:cleanTrackingValue(params.get('utm_campaign'), 300),
-      utm_term:cleanTrackingValue(params.get('utm_term'), 300)
-    };
-
-    /*
-      referrer 컬럼에 저장할 추적 ID 우선순위
-      1) referral_id  예: ?referral_id=PARTNER_001
-      2) utm_id       예: ?utm_id=NAVER_001
-      3) utm_content  예: ?utm_content=BANNER_A01
-      4) ref          예: ?ref=AGENCY_001
-    */
-    const candidates = [
-      ['referral_id', values.referral_id],
-      ['utm_id', values.utm_id],
-      ['utm_content', values.utm_content],
-      ['ref', values.ref]
-    ];
-
-    let referralParam = null;
-    let referralValue = null;
-
-    for(const candidate of candidates){
-      if(candidate[1]){
-        referralParam = candidate[0];
-        referralValue = candidate[1];
-        break;
-      }
-    }
-
-    return {
-      referralParam:referralParam,
-      referralValue:referralValue,
-      values:values
-    };
-  }
-
-  function getClientId(){
-    const storageKey = 'cf_quick_application_client_id';
-
-    try{
-      let clientId = localStorage.getItem(storageKey);
-      if(!clientId){
-        clientId = createUuid();
-        localStorage.setItem(storageKey, clientId);
-      }
-      return clientId;
-    }catch(error){
-      return createUuid();
-    }
-  }
-
-  function decodeJwtPayload(token){
-    try{
-      if(!token || token.split('.').length !== 3) return null;
-      const payload = token.split('.')[1]
-        .replace(/-/g, '+')
-        .replace(/_/g, '/');
-      const padded = payload + '='.repeat((4 - payload.length % 4) % 4);
-      return JSON.parse(decodeURIComponent(Array.prototype.map.call(
-        atob(padded),
-        function(char){
-          return '%' + ('00' + char.charCodeAt(0).toString(16)).slice(-2);
-        }
-      ).join('')));
-    }catch(error){
-      return null;
-    }
-  }
-
-  function getProjectRefFromUrl(url){
-    try{
-      const hostname = new URL(url).hostname;
-      const match = hostname.match(/^([a-z0-9]+)\.supabase\.co$/i);
-      return match ? match[1] : null;
-    }catch(error){
-      return null;
-    }
-  }
-
-  function validateSupabaseConfig(){
-    if(!SUPABASE_URL || SUPABASE_URL.includes('YOUR_PROJECT_ID')){
-      throw createLocalError('CF-CONFIG-URL-EMPTY', 'Supabase Project URL이 입력되지 않았습니다.');
-    }
-
-    let parsedUrl;
-    try{
-      parsedUrl = new URL(SUPABASE_URL);
-    }catch(error){
-      throw createLocalError('CF-CONFIG-URL-FORMAT', 'Supabase Project URL 형식이 올바르지 않습니다.');
-    }
-
-    if(parsedUrl.protocol !== 'https:' || !parsedUrl.hostname.endsWith('.supabase.co')){
-      throw createLocalError('CF-CONFIG-URL-FORMAT', 'Project URL은 https://프로젝트참조.supabase.co 형식이어야 합니다.');
-    }
-
-    if(!SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY.includes('YOUR_SUPABASE')){
-      throw createLocalError('CF-CONFIG-KEY-EMPTY', 'Supabase Publishable/anon key가 입력되지 않았습니다.');
-    }
-
-    const jwtPayload = decodeJwtPayload(SUPABASE_PUBLISHABLE_KEY);
-    const urlProjectRef = getProjectRefFromUrl(SUPABASE_URL);
-
-    if(jwtPayload){
-      const nowSeconds = Math.floor(Date.now() / 1000);
-
-      if(jwtPayload.ref && urlProjectRef && jwtPayload.ref !== urlProjectRef){
-        throw createLocalError(
-          'CF-CONFIG-PROJECT-MISMATCH',
-          'Project URL과 anon key가 서로 다른 Supabase 프로젝트에 속합니다.',
-          { urlProjectRef:urlProjectRef, keyProjectRef:jwtPayload.ref }
-        );
-      }
-
-      if(jwtPayload.exp && jwtPayload.exp <= nowSeconds){
-        throw createLocalError('CF-CONFIG-KEY-EXPIRED', 'Supabase anon key의 유효기간이 만료되었습니다.');
-      }
-
-      if(jwtPayload.iat && jwtPayload.iat > nowSeconds + 300){
-        throw createLocalError('CF-CONFIG-KEY-IAT', 'anon key의 발급 시간이 현재 기기 시간보다 미래로 설정되어 있습니다.');
-      }
-
-      if(jwtPayload.role && jwtPayload.role !== 'anon'){
-        throw createLocalError('CF-CONFIG-KEY-ROLE', '브라우저에는 anon 또는 publishable key를 사용해야 합니다.');
-      }
-    }else if(!SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')){
-      throw createLocalError('CF-CONFIG-KEY-FORMAT', 'Supabase key 형식을 확인해주세요.');
-    }
-
-    return {
-      urlProjectRef:urlProjectRef,
-      keyProjectRef:jwtPayload && jwtPayload.ref ? jwtPayload.ref : null,
-      keyRole:jwtPayload && jwtPayload.role ? jwtPayload.role : 'publishable'
-    };
-  }
-
-  function hasSupabaseGlobal(){
-    return !!(window.supabase && typeof window.supabase.createClient === 'function');
-  }
-
-  function loadExternalScript(src){
-    return new Promise(function(resolve, reject){
-      const script = document.createElement('script');
-      script.src = src;
-      script.async = true;
-      script.onload = function(){ resolve(); };
-      script.onerror = function(){ reject(new Error('SUPABASE_CDN_LOAD_FAILED: ' + src)); };
-      document.head.appendChild(script);
-    });
-  }
-
-  /* 인라인 <script> 대신 JS에서 Supabase 라이브러리를 로드합니다.
-     1차 CDN 실패 시 __CF_SUPABASE_PRIMARY_CDN_FAILED__ 를 기록하고 2차 CDN으로 재시도합니다. */
-  function loadSupabaseLibrary(){
-    if(hasSupabaseGlobal()) return Promise.resolve();
-    if(supabaseLibraryPromise) return supabaseLibraryPromise;
-
-    supabaseLibraryPromise = loadExternalScript(SUPABASE_CDN_PRIMARY)
-      .catch(function(){
-        window.__CF_SUPABASE_PRIMARY_CDN_FAILED__ = true;
-        return loadExternalScript(SUPABASE_CDN_FALLBACK);
-      })
-      .then(function(){
-        if(!hasSupabaseGlobal()){
-          throw createLocalError('CF-LIBRARY-GLOBAL', 'Supabase 라이브러리는 로드됐지만 createClient를 찾을 수 없습니다.');
-        }
-      })
-      .catch(function(error){
-        supabaseLibraryPromise = null;
-        if(error && error.localCode) throw error;
-        throw createLocalError('CF-LIBRARY-CDN', 'Supabase JavaScript 라이브러리 CDN을 불러오지 못했습니다.');
-      });
-
-    return supabaseLibraryPromise;
-  }
-
-  async function getSupabaseClient(){
-    if(supabaseClient) return supabaseClient;
-
-    validateSupabaseConfig();
-
-    if(!hasSupabaseGlobal()){
-      await loadSupabaseLibrary();
-    }
-
-    if(!hasSupabaseGlobal()){
-      throw createLocalError('CF-LIBRARY-MISSING', 'Supabase 라이브러리를 불러오지 못했습니다.');
-    }
-
-    supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY,
-      {
-        auth:{
-          persistSession:false,
-          autoRefreshToken:false,
-          detectSessionInUrl:false
-        },
-        global:{
-          headers:{
-            'X-Client-Info':'cf-quick-application/2.0'
-          }
-        }
-      }
-    );
-
-    return supabaseClient;
-  }
-
-  function normalizeError(error, responseMeta, requestId){
-    const rawCode = error && (error.localCode || error.code) ? String(error.localCode || error.code) : '';
-    const message = error && error.message ? String(error.message) : '';
-    const details = error && error.details ? String(error.details) : '';
-    const hint = error && error.hint ? String(error.hint) : '';
-    const status = Number(
-      (responseMeta && responseMeta.status) ||
-      (error && (error.status || error.statusCode)) ||
-      0
-    );
-    const lowerMessage = (message + ' ' + details + ' ' + hint).toLowerCase();
-
-    let localCode = rawCode.startsWith('CF-') ? rawCode : 'CF-UNKNOWN';
-    let userMessage = '신청 데이터를 저장하지 못했습니다. 아래 오류코드를 확인해주세요.';
-    let likelyCause = '브라우저 콘솔과 Supabase 로그를 확인해주세요.';
-
-    if(rawCode.startsWith('CF-CONFIG-')){
-      localCode = rawCode;
-      userMessage = message;
-      likelyCause = 'JS 상단의 SUPABASE_URL과 SUPABASE_PUBLISHABLE_KEY 설정을 확인하세요.';
-    }else if(rawCode.startsWith('CF-LIBRARY-')){
-      localCode = rawCode;
-      userMessage = 'Supabase 연결 라이브러리를 불러오지 못했습니다.';
-      likelyCause = '광고 차단기, 사내 방화벽, CSP 또는 CDN 접속 차단을 확인하세요.';
-    }else if(
-      error instanceof TypeError ||
-      lowerMessage.includes('failed to fetch') ||
-      lowerMessage.includes('networkerror') ||
-      lowerMessage.includes('load failed') ||
-      lowerMessage.includes('could not resolve')
-    ){
-      localCode = 'CF-NETWORK-FETCH';
-      userMessage = 'Supabase 서버에 네트워크 요청을 보내지 못했습니다.';
-      likelyCause = '인터넷 연결, DNS, 방화벽, CSP의 connect-src 또는 Supabase 프로젝트 일시중지를 확인하세요.';
-    }else if(status === 401 || rawCode === 'PGRST301' || lowerMessage.includes('jwt')){
-      localCode = 'CF-AUTH-401';
-      userMessage = 'Supabase 인증 키가 거절되었습니다.';
-      likelyCause = 'URL과 key가 같은 프로젝트인지, key가 만료·회전되지 않았는지 확인하세요.';
-    }else if(status === 403 || rawCode === '42501' || lowerMessage.includes('row-level security')){
-      localCode = 'CF-RLS-403';
-      userMessage = 'Supabase가 INSERT 권한 또는 RLS 정책으로 신청 저장을 차단했습니다.';
-      likelyCause = 'anon 역할의 INSERT GRANT와 INSERT RLS 정책을 다시 실행하세요.';
-    }else if(rawCode === '42P01' || rawCode === 'PGRST205' || lowerMessage.includes('could not find the table')){
-      localCode = 'CF-TABLE-NOT-FOUND';
-      userMessage = 'quick_applications 테이블을 찾을 수 없습니다.';
-      likelyCause = 'public.quick_applications 테이블 생성 SQL을 실행하고 이름을 확인하세요.';
-    }else if(rawCode === 'PGRST204' || rawCode === '42703' || lowerMessage.includes('could not find') && lowerMessage.includes('column')){
-      localCode = 'CF-COLUMN-NOT-FOUND';
-      userMessage = 'HTML이 전송한 컬럼 중 Supabase 테이블에 없는 컬럼이 있습니다.';
-      likelyCause = '특히 reception_location 컬럼이 추가되었는지 확인하고 스키마 캐시를 새로고침하세요.';
-    }else if(rawCode === '23514'){
-      localCode = 'CF-CHECK-23514';
-      userMessage = '입력값이 Supabase 테이블의 CHECK 조건과 일치하지 않습니다.';
-      likelyCause = '전화번호 형식, 상담 분야, source, 접수 위치 길이 또는 동의값을 확인하세요.';
-    }else if(rawCode === '23502'){
-      localCode = 'CF-NOT-NULL-23502';
-      userMessage = '필수 데이터가 비어 있어 저장하지 못했습니다.';
-      likelyCause = '오류 상세의 column 또는 message에서 비어 있는 필드를 확인하세요.';
-    }else if(rawCode === '23505'){
-      localCode = 'CF-DUPLICATE-23505';
-      userMessage = '같은 요청 ID가 이미 저장되어 중복 접수가 차단되었습니다.';
-      likelyCause = '페이지 새로고침 후 다시 시도하거나 request_id 생성 로직을 확인하세요.';
-    }else if(rawCode === '22P02'){
-      localCode = 'CF-UUID-22P02';
-      userMessage = 'UUID 형식의 데이터가 올바르지 않습니다.';
-      likelyCause = 'client_id 또는 request_id 컬럼 형식과 전송값을 확인하세요.';
-    }else if(rawCode === 'PGRST202' || rawCode === 'PGRST203'){
-      localCode = 'CF-SCHEMA-CACHE';
-      userMessage = 'Supabase API 스키마 캐시가 최신 데이터베이스 구조를 반영하지 못했습니다.';
-      likelyCause = 'Supabase Dashboard에서 API 스키마를 새로고침하거나 잠시 후 다시 시도하세요.';
-    }else if(status >= 500 || rawCode === '57014' || rawCode === '53300'){
-      localCode = 'CF-SERVER-' + (status || rawCode || '500');
-      userMessage = 'Supabase 서버 또는 데이터베이스에서 일시적인 오류가 발생했습니다.';
-      likelyCause = 'Supabase 프로젝트 상태와 Database Logs를 확인한 뒤 다시 시도하세요.';
-    }else if(status === 404){
-      localCode = 'CF-HTTP-404';
-      userMessage = 'Supabase API 주소 또는 테이블 경로를 찾을 수 없습니다.';
-      likelyCause = 'Project URL과 테이블 이름을 확인하세요.';
-    }else if(status === 400){
-      localCode = 'CF-HTTP-400';
-      userMessage = 'Supabase가 전송 데이터 형식을 처리하지 못했습니다.';
-      likelyCause = '오류 상세의 code, message, details, hint를 확인하세요.';
-    }
-
-    return {
-      localCode:localCode,
-      rawCode:rawCode || null,
-      httpStatus:status || null,
-      statusText:responseMeta && responseMeta.statusText ? responseMeta.statusText : null,
-      userMessage:userMessage,
-      likelyCause:likelyCause,
-      requestId:requestId || null,
-      supabaseMessage:message || null,
-      details:details || null,
-      hint:hint || null,
-      projectRef:getProjectRefFromUrl(SUPABASE_URL),
-      table:SUPABASE_TABLE,
-      pageUrl:window.location.href,
-      online:navigator.onLine,
-      primaryCdnFailed:Boolean(window.__CF_SUPABASE_PRIMARY_CDN_FAILED__),
-      occurredAt:new Date().toISOString()
-    };
-  }
-
-  function maskPhone(phone){
-    return String(phone || '').replace(/(\d{3})-?(\d{3,4})-?(\d{4})/, '$1-****-$3');
-  }
-
-  function logDiagnostic(diagnostic, payload){
-    console.group('[간편 신청 Supabase 오류] ' + diagnostic.localCode);
-    console.error('진단 결과:', diagnostic);
-    console.info('전송값 요약:', {
-      nameLength:payload && payload.name ? payload.name.length : 0,
-      phone:payload ? maskPhone(payload.phone) : null,
-      category:payload ? payload.category : null,
-      reception_location:payload ? payload.reception_location : null,
-      referrer:payload ? payload.referrer : null,
-      currentQuery:window.location.search || null,
-      request_id:payload ? payload.request_id : diagnostic.requestId
-    });
-    console.info('확인 순서: 1) 오류코드 2) Supabase code/message/details/hint 3) SQL 진단 쿼리 실행');
-    console.groupEnd();
-  }
-
-  /* 개발자 콘솔에서 설정만 점검할 때 사용: cfSupabaseConfigCheck() */
-  window.cfSupabaseConfigCheck = function(){
-    try{
-      const result = validateSupabaseConfig();
-      console.info('[Supabase 설정 정상]', result);
-      return result;
-    }catch(error){
-      const diagnostic = normalizeError(error, null, createUuid());
-      console.error('[Supabase 설정 오류]', diagnostic);
-      return diagnostic;
-    }
-  };
 
   /* =======================================================================
      4. 상단 메뉴 초기화 (원본 로직 그대로)
@@ -1718,9 +1260,12 @@ __TP_MOBILE__
 
 var header = root.querySelector('#tpHeader');var nav = root.querySelector('#tpNav');var dropdown = root.querySelector('#tpDropdown');var dropdownInner = root.querySelector('#tpDropdownInner');var overlay = root.querySelector('#tpOverlay');var hamburger = root.querySelector('#tpHamburger');var mobileMenu = root.querySelector('#tpMobileMenu');var mobileClose = root.querySelector('#tpMobileClose');var navItems = [];var dropdownCols = [];var mobileNav = root.querySelector('.tp-mobile-nav');
 
-var activeMenu = null;var closeTimeout = null;var isDesktop = window.innerWidth > 768;var mobileOpen = false;var alignRAF = null;var ticking = false;var lastScrollY = window.scrollY || 0;var scrollDelta = 8;var headerRevealPoint = 10;
+var activeMenu = null;var closeTimeout = null;var MOBILE_MAX = 1200;var isDesktop = window.innerWidth > MOBILE_MAX;var mobileOpen = false;var alignRAF = null;var ticking = false;var lastScrollY = window.scrollY || 0;var scrollDelta = 8;var headerRevealPoint = 10;
 
-function updateHeaderTopState() {var atTop = (window.scrollY || window.pageYOffset || 0) <= 10;
+var solidHeader = !!(document.body && document.body.getAttribute('data-header') === 'solid');
+if (solidHeader) header.classList.add('is-solid');
+
+function updateHeaderTopState() {var atTop = !solidHeader && (window.scrollY || window.pageYOffset || 0) <= 10;
 
 if (atTop && !dropdown.classList.contains('visible') && !mobileOpen) {header.classList.add('top-transparent');header.classList.remove('scrolled');} else {header.classList.remove('top-transparent');}
 
@@ -1749,7 +1294,34 @@ col.style.left = leftPos + 'px';
 
 });
 
-var maxH = 0;dropdownCols.forEach(function(col) {var h = col.scrollHeight;if (h > maxH) maxH = h;});dropdownInner.style.minHeight = (maxH + 56) + 'px';}
+var maxH = 0;dropdownCols.forEach(function(col) {var h = col.scrollHeight;if (h > maxH) maxH = h;});dropdownInner.style.minHeight = Math.max(maxH + 80, 330) + 'px';
+layoutIntro();}
+
+/* 왼쪽 소개 칸: 첫 번째 메뉴 열 앞까지만 쓰고, 자리가 좁으면 숨깁니다 */
+function layoutIntro() {var intro = dropdownInner && dropdownInner.querySelector('#tpDropdownIntro');if (!intro) return;
+var padLeft = parseFloat(getComputedStyle(dropdownInner).paddingLeft) || 0;var firstLeft = Infinity;
+dropdownCols.forEach(function(col) {var l = parseFloat(col.style.left);if (!isNaN(l) && l < firstLeft) firstLeft = l;});
+var room = (firstLeft === Infinity ? 0 : firstLeft) - padLeft - 36;
+if (room < 160) {intro.classList.add('is-hidden');return;}
+intro.classList.remove('is-hidden');intro.style.left = padLeft + 'px';intro.style.width = Math.min(room, 500) + 'px';}
+
+function setIntro(eyebrow, title, desc) {var intro = dropdownInner && dropdownInner.querySelector('#tpDropdownIntro');if (!intro) return;
+var t = intro.querySelector('.tp-dropdown__intro-title');if (t.textContent === title && intro.getAttribute('data-desc') === desc) return;
+intro.querySelector('.tp-dropdown__intro-eyebrow').textContent = eyebrow || '';t.textContent = title || '';
+intro.querySelector('.tp-dropdown__intro-desc').textContent = desc || '';intro.setAttribute('data-desc', desc || '');
+intro.classList.remove('is-swap');void intro.offsetWidth;intro.classList.add('is-swap');}
+
+function showGroupIntro(index) {var item = navItems[index];if (!item) return;var link = item.querySelector('.tp-nav__link');var label = link ? link.textContent.trim() : '';
+setIntro('', label, tpGroupIntro(item.getAttribute('data-gid'), label));}
+
+function showLinkIntro(link) {var col = link.closest('.tp-dropdown__col');var idx = col ? parseInt(col.getAttribute('data-col'), 10) : -1;
+var gItem = navItems[idx];var gLink = gItem && gItem.querySelector('.tp-nav__link');
+setIntro(gLink ? gLink.textContent.trim() : '', link.textContent.trim(), TP_MENU_INTRO[tpPageKey(link.getAttribute('href'))] || '');}
+
+if (dropdownInner) {
+  dropdownInner.addEventListener('mouseover', function(e) {var link = e.target.closest && e.target.closest('.tp-dropdown__link');if (link) showLinkIntro(link);});
+  dropdownInner.addEventListener('focusin', function(e) {var link = e.target.closest && e.target.closest('.tp-dropdown__link');if (link) showLinkIntro(link);});
+}
 
 function startContinuousAlign() {var startTime = performance.now();var duration = 480;
 
@@ -1764,6 +1336,8 @@ function openDropdown(index) {if (closeTimeout) {clearTimeout(closeTimeout);clos
 activeMenu = index;nav.classList.add('has-active');
 
 navItems.forEach(function(item, i) {item.classList.toggle('active', i === index);});
+
+showGroupIntro(index);
 
 dropdown.classList.add('visible');overlay.classList.add('visible');header.classList.add('menu-open');header.classList.remove('top-transparent');header.classList.add('scrolled');forceHeaderShow();
 
@@ -1862,17 +1436,16 @@ lastScrollY = currentScrollY;}
 
 window.addEventListener('scroll', function() {if (!ticking) {requestAnimationFrame(function() {handleHeaderScroll();ticking = false;});ticking = true;}}, { passive: true });
 
-function closeMobileMenu() {mobileOpen = false;hamburger.classList.remove('open');mobileMenu.classList.remove('open');document.body.style.overflow = '';forceHeaderShow();updateHeaderTopState();}
+function closeMobileMenu() {mobileOpen = false;hamburger.classList.remove('open');hamburger.setAttribute('aria-label', '메뉴 열기');hamburger.setAttribute('aria-expanded', 'false');mobileMenu.classList.remove('open');document.documentElement.classList.remove('nnr-menu-open');document.body.style.overflow = '';lastScrollY = window.scrollY || 0;forceHeaderShow();updateHeaderTopState();}
 
-function openMobileMenu() {mobileOpen = true;hamburger.classList.add('open');mobileMenu.classList.add('open');document.body.style.overflow = 'hidden';header.classList.remove('top-transparent');header.classList.add('scrolled');forceHeaderShow();}
+function openMobileMenu() {mobileOpen = true;hamburger.classList.add('open');hamburger.setAttribute('aria-label', '메뉴 닫기');hamburger.setAttribute('aria-expanded', 'true');mobileMenu.classList.add('open');document.documentElement.classList.add('nnr-menu-open');document.body.style.overflow = 'hidden';header.classList.remove('top-transparent');header.classList.add('scrolled');forceHeaderShow();}
 
 if (hamburger) {hamburger.addEventListener('click', function() {if (mobileOpen) {closeMobileMenu();} else {openMobileMenu();}});}
 
 if (mobileClose) {mobileClose.addEventListener('click', function() {closeMobileMenu();});}
 
-root.querySelectorAll('.tp-lang__btn, .tp-mobile-lang__btn').forEach(function(btn) {btn.addEventListener('click', function() {var group = btn.closest('.tp-lang') || btn.closest('.tp-mobile-lang');if (!group) return;group.querySelectorAll('button').forEach(function(b) {b.classList.remove('active');});btn.classList.add('active');});});
 
-window.addEventListener('resize', function() {isDesktop = window.innerWidth > 768;
+window.addEventListener('resize', function() {isDesktop = window.innerWidth > MOBILE_MAX;
 
 if (isDesktop && mobileOpen) {closeMobileMenu();}
 
@@ -1887,187 +1460,31 @@ requestAnimationFrame(function() {alignDropdownColumns();dropdown.classList.remo
 }
 
   /* =======================================================================
-     5. 플로팅 퀵메뉴 / 간편신청(Supabase) 초기화
-        원본 인라인 스크립트 로직 그대로 — root 스코프로만 변경해 메뉴와 충돌 방지
+     5. 플로팅 퀵메뉴 초기화 (전화문의 · 회사소개서 · TOP)
+        홈페이지 안에서 신청서를 쓰는 간편신청 기능은 2026-12-07 삭제했습니다.
      ======================================================================= */
   function initCfFloating(root) {
     if (!root) return;
 
     const floating = root.querySelector('#cfFloating');
     const quickBtn = root.querySelector('#cfQuickBtn');
-    const reserveBtn = root.querySelector('#cfReserveBtn');
     const topBtn = root.querySelector('#cfTopBtn');
+    if (!floating || !quickBtn || !topBtn) return;
 
-    const modal = root.querySelector('#cfModal');
-    const modalClose = root.querySelector('#cfModalClose');
-    const modalDim = modal.querySelector('.cf-modal-dim');
-
-    const privacyLink = root.querySelector('#cfPrivacyLink');
-    const privacyModal = root.querySelector('#cfPrivacyModal');
-    const privacyClose = root.querySelector('#cfPrivacyClose');
-    const privacyDim = root.querySelector('#cfPrivacyDim');
-
-    const form = root.querySelector('#cfReserveForm');
-    const submitBtn = root.querySelector('#cfSubmitBtn');
-    const submitError = root.querySelector('#cfSubmitError');
-    const submitErrorMessage = root.querySelector('#cfSubmitErrorMessage');
-    const submitErrorCode = root.querySelector('#cfSubmitErrorCode');
-    const submitErrorRequestId = root.querySelector('#cfSubmitErrorRequestId');
-    const submitErrorTechnicalWrap = root.querySelector('#cfSubmitErrorTechnicalWrap');
-    const submitErrorTechnical = root.querySelector('#cfSubmitErrorTechnical');
-
-    const nameInput = root.querySelector('#cfName');
-    const phoneInput = root.querySelector('#cfPhone');
-    const categoryInput = root.querySelector('#cfCategory');
-    const agreePrivacy = root.querySelector('#cfAgreePrivacy');
-    const sourceInput = root.querySelector('#cfSource');
-    const receptionLocationInput = root.querySelector('#cfReceptionLocation');
-    const websiteInput = root.querySelector('#cfWebsite');
-
-    let submitted = false;
-
-    /* 메뉴(모바일 메뉴)가 body overflow 를 잠근 상태인지 확인
-       → 팝업을 닫을 때 메뉴 쪽 스크롤 잠금을 풀어버리지 않도록 방지 */
-    function isTpMobileMenuOpen(){
-      const tpMenu = document.querySelector('#tpMobileMenu');
-      return !!(tpMenu && tpMenu.classList.contains('open'));
+    /* 신청 랜딩페이지(35·36)처럼 <body data-no-floating> 이 있으면 묶음 전체를 숨깁니다 */
+    if (document.body && document.body.hasAttribute('data-no-floating')) {
+      root.style.display = 'none';
+      return;
     }
 
-    function restoreScrollIfSafe(){
-      if(!privacyModal.classList.contains('is-open') &&
-         !modal.classList.contains('is-open') &&
-         !isTpMobileMenuOpen()){
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }
-    }
-
-    function setReceptionLocation(value){
-      const cleaned = String(value || '').trim().slice(0, 100);
-
-      window.CF_RECEPTION_LOCATION = cleaned;
-
-      if(receptionLocationInput){
-        receptionLocationInput.value = cleaned;
-        receptionLocationInput.defaultValue = cleaned;
-        receptionLocationInput.setAttribute('value', cleaned);
-      }
-
-      if(window.jQuery){
-        window.jQuery('#cfReceptionLocation')
-          .val(cleaned)
-          .attr('value', cleaned);
-      }
-
-      return cleaned;
-    }
-
-    function getReceptionLocation(){
-      const inputValue = receptionLocationInput
-        ? String(receptionLocationInput.value || '').trim()
-        : '';
-
-      const globalValue = String(window.CF_RECEPTION_LOCATION || '').trim();
-      const fallbackValue = document.title || window.location.pathname || '미지정';
-
-      return (inputValue || globalValue || fallbackValue).slice(0, 100);
-    }
-
-    /* 각 페이지에서 호출할 수 있는 접수 위치 설정 함수 */
-    window.cfSetReceptionLocation = setReceptionLocation;
-
-    /* jQuery 방식: $.cfReceptionLocation('메인 페이지') */
-    if(window.jQuery){
-      window.jQuery.cfReceptionLocation = setReceptionLocation;
-    }
-
-    function setSubmitting(isSubmitting){
-      submitBtn.disabled = isSubmitting;
-      submitBtn.textContent = isSubmitting ? '신청 중...' : '신청하기';
-    }
-
-    function clearSubmitError(){
-      if(!submitError) return;
-      submitError.hidden = true;
-      submitErrorMessage.textContent = '';
-      submitErrorCode.textContent = '-';
-      submitErrorRequestId.textContent = '-';
-      submitErrorTechnical.textContent = '';
-      submitErrorTechnicalWrap.open = false;
-    }
-
-    function showSubmitError(diagnostic){
-      if(!submitError) return;
-
-      submitErrorMessage.textContent = diagnostic.userMessage + ' ' + diagnostic.likelyCause;
-      submitErrorCode.textContent = diagnostic.localCode;
-      submitErrorRequestId.textContent = diagnostic.requestId || '-';
-
-      const technical = {
-        localCode:diagnostic.localCode,
-        supabaseCode:diagnostic.rawCode,
-        httpStatus:diagnostic.httpStatus,
-        statusText:diagnostic.statusText,
-        message:diagnostic.supabaseMessage,
-        details:diagnostic.details,
-        hint:diagnostic.hint,
-        requestId:diagnostic.requestId,
-        projectRef:diagnostic.projectRef,
-        table:diagnostic.table,
-        online:diagnostic.online,
-        primaryCdnFailed:diagnostic.primaryCdnFailed,
-        occurredAt:diagnostic.occurredAt
-      };
-
-      submitErrorTechnical.textContent = JSON.stringify(technical, null, 2);
-      submitErrorTechnicalWrap.hidden = !SUPABASE_DEBUG_MODE;
-      submitError.hidden = false;
-    }
-
-    function openModal(){
-      clearSubmitError();
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-      floating.classList.remove('open');
-      setTimeout(function(){
-        nameInput.focus();
-      }, 50);
-    }
-
-    function closeModal(){
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      restoreScrollIfSafe();
-    }
-
-    function openPrivacyModal(){
-      privacyModal.classList.add('is-open');
-      privacyModal.setAttribute('aria-hidden', 'false');
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePrivacyModal(){
-      privacyModal.classList.remove('is-open');
-      privacyModal.setAttribute('aria-hidden', 'true');
-      restoreScrollIfSafe();
-    }
-
-    /*
-      페이지별 스크립트가 먼저 값을 설정한 경우에도 현재값을 기본값으로 고정합니다.
-      jQuery .val()로 설정한 값이 form.reset() 후 사라지는 문제를 방지합니다.
-    */
-    if(receptionLocationInput && receptionLocationInput.value.trim()){
-      setReceptionLocation(receptionLocationInput.value);
-    }else if(window.CF_RECEPTION_LOCATION){
-      setReceptionLocation(window.CF_RECEPTION_LOCATION);
-    }
+    /* 휴대폰 하단 상담 바가 본문 끝을 가리지 않도록 표시 */
+    document.documentElement.classList.add('nnr-has-mbar');
 
     quickBtn.addEventListener('click', function(e){
       e.stopPropagation();
       floating.classList.toggle('open');
+      quickBtn.classList.remove('is-wow'); void quickBtn.offsetWidth; quickBtn.classList.add('is-wow');
+      clearTimeout(quickBtn._wowT); quickBtn._wowT = setTimeout(function(){ quickBtn.classList.remove('is-wow'); }, 1300);
     });
 
     document.addEventListener('click', function(e){
@@ -2076,44 +1493,15 @@ requestAnimationFrame(function() {alignDropdownColumns();dropdown.classList.remo
       }
     });
 
-    reserveBtn.addEventListener('click', function(){
-      openModal();
-    });
-
-    modalClose.addEventListener('click', closeModal);
-    modalDim.addEventListener('click', closeModal);
-
-    if(privacyLink){
-      privacyLink.addEventListener('click', function(e){
-        e.preventDefault();
-        openPrivacyModal();
-      });
-    }
-
-    if(privacyClose){
-      privacyClose.addEventListener('click', closePrivacyModal);
-    }
-
-    if(privacyDim){
-      privacyDim.addEventListener('click', closePrivacyModal);
-    }
-
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){
-        if(privacyModal.classList.contains('is-open')){
-          closePrivacyModal();
-          return;
-        }
-
-        if(modal.classList.contains('is-open')){
-          closeModal();
-        }
-      }
+      if(e.key === 'Escape') floating.classList.remove('open');
     });
+
 
     /* 스크롤 방향 감지: 아래로 → 오른쪽 숨김 / 위로 → 표시
        (메뉴 헤더의 스크롤 리스너와 별개 변수로 독립 동작) */
     let cfLastScrollY = window.scrollY;
+    let cfShowTimer = null;
 
     window.addEventListener('scroll', function(){
       const currentY = window.scrollY;
@@ -2125,18 +1513,16 @@ requestAnimationFrame(function() {alignDropdownColumns();dropdown.classList.remo
         floating.classList.remove('show-top');
       }
 
-      // 미세한 흔들림 무시: 8px 이상 이동 시에만 반응
+      // 2026-12-10: 위·아래 상관없이 스크롤 중에는 숨기고, 멈추면(0.45초) 다시 보입니다
       if(Math.abs(currentY - cfLastScrollY) > 8){
-        if(currentY > cfLastScrollY && currentY > 120){
-          // 아래로 스크롤 → 숨김
+        if(currentY > 120){
           floating.classList.add('hide-right');
           floating.classList.remove('open');
-        }else{
-          // 위로 스크롤 → 표시
-          floating.classList.remove('hide-right');
         }
         cfLastScrollY = currentY;
       }
+      clearTimeout(cfShowTimer);
+      cfShowTimer = setTimeout(function(){ floating.classList.remove('hide-right'); }, 450);
     }, { passive:true });
 
     topBtn.addEventListener('click', function(){
@@ -2146,154 +1532,6 @@ requestAnimationFrame(function() {alignDropdownColumns();dropdown.classList.remo
       });
     });
 
-    phoneInput.addEventListener('input', function(e){
-      let value = e.target.value.replace(/[^0-9]/g, '');
-      if(value.length > 11) value = value.slice(0, 11);
-
-      if(value.length < 4){
-        e.target.value = value;
-      }else if(value.length < 8){
-        e.target.value = value.slice(0, 3) + '-' + value.slice(3);
-      }else{
-        e.target.value = value.slice(0, 3) + '-' + value.slice(3, 7) + '-' + value.slice(7);
-      }
-    });
-
-    form.addEventListener('submit', async function(e){
-      e.preventDefault();
-      clearSubmitError();
-
-      if(submitted) return;
-
-      const applicantName = nameInput.value.trim();
-      const phone = phoneInput.value.trim();
-      const phoneDigits = phone.replace(/[^0-9]/g, '');
-      const category = categoryInput.value;
-
-      if(!applicantName){
-        alert('성함을 입력해주세요.');
-        nameInput.focus();
-        return;
-      }
-
-      if(applicantName.length < 2){
-        alert('성함을 2자 이상 입력해주세요.');
-        nameInput.focus();
-        return;
-      }
-
-      if(!phone){
-        alert('연락처를 입력해주세요.');
-        phoneInput.focus();
-        return;
-      }
-
-      if(!/^01[016789][0-9]{8}$/.test(phoneDigits)){
-        alert('올바른 휴대전화 번호를 입력해주세요.');
-        phoneInput.focus();
-        return;
-      }
-
-      if(!category){
-        alert('상담 분야를 선택해주세요.');
-        categoryInput.focus();
-        return;
-      }
-
-      if(!agreePrivacy.checked){
-        alert('개인정보 수집 및 이용 동의가 필요합니다.');
-        return;
-      }
-
-      if(websiteInput && websiteInput.value.trim()){
-        const preservedReceptionLocation = getReceptionLocation();
-        alert('신청이 접수되었습니다.');
-        form.reset();
-        setReceptionLocation(preservedReceptionLocation);
-        closeModal();
-        return;
-      }
-
-      submitted = true;
-      setSubmitting(true);
-
-      const requestId = createUuid();
-      let payload = null;
-      let responseMeta = null;
-
-      try{
-        if(!navigator.onLine){
-          throw createLocalError('CF-NETWORK-OFFLINE', '현재 기기가 오프라인 상태입니다.');
-        }
-
-        const configInfo = validateSupabaseConfig();
-        console.info('[간편 신청 Supabase 설정 확인]', configInfo);
-
-        const client = await getSupabaseClient();
-        const tracking = getUtmTracking();
-        const receptionLocation = getReceptionLocation();
-
-        payload = {
-          name:applicantName,
-          phone:phone,
-          category:category,
-          agree_privacy:true,
-          source:sourceInput ? sourceInput.value : '간편 신청',
-          reception_location:receptionLocation,
-
-          /*
-            UTM 또는 referral ID가 있으면 referrer에 해당 ID를 저장합니다.
-            추적 ID가 없을 때만 실제 이전 페이지(document.referrer)를 저장합니다.
-          */
-          referrer:tracking.referralValue
-            ? tracking.referralValue.slice(0, 2000)
-            : (document.referrer ? document.referrer.slice(0, 2000) : null),
-
-          /* 쿼리스트링을 포함하여 전체 UTM 정보도 page_url에 남깁니다. */
-          page_url:(window.location.href.split('#')[0]).slice(0, 2000),
-          user_agent:navigator.userAgent ? navigator.userAgent.slice(0, 1000) : null,
-          client_id:getClientId(),
-          request_id:requestId
-        };
-
-        const result = await client
-          .from(SUPABASE_TABLE)
-          .insert(payload);
-
-        responseMeta = {
-          status:result.status,
-          statusText:result.statusText
-        };
-
-        if(result.error){
-          result.error.status = result.status;
-          result.error.statusText = result.statusText;
-          throw result.error;
-        }
-
-        alert('신청이 접수되었습니다.');
-        form.reset();
-        setReceptionLocation(receptionLocation);
-        closeModal();
-      }catch(error){
-        const diagnostic = normalizeError(error, responseMeta, requestId);
-        logDiagnostic(diagnostic, payload);
-        showSubmitError(diagnostic);
-
-        alert(
-          '신청 접수 중 오류가 발생했습니다.\n' +
-          '오류코드: ' + diagnostic.localCode + '\n' +
-          '확인 ID: ' + requestId
-        );
-      }finally{
-        submitted = false;
-        setSubmitting(false);
-      }
-    });
-
-    /* 첫 신청 시 지연이 없도록 Supabase 라이브러리를 미리 로드합니다.
-       실패해도 신청 시점에 다시 시도하므로 여기서는 조용히 넘어갑니다. */
-    loadSupabaseLibrary().catch(function(){});
   }
 
   /* =======================================================================
@@ -2345,4 +1583,99 @@ requestAnimationFrame(function() {alignDropdownColumns();dropdown.classList.remo
   } else {
     mountAll();
   }
+})();
+
+/* =========================================================================
+   2026-12-09: 휴대폰에서 전화 버튼(data-faq-first)을 누르면 바로 걸지 않고
+   "자주 묻는 질문" 창을 먼저 띄웁니다. 창 맨 아래 버튼으로 바로 전화할 수 있습니다.
+   PC(769px 이상)에서는 원래대로 동작합니다.
+   ========================================================================= */
+(function () {
+  var TEL = 'tel:02-6348-0851';
+  var QS = [
+    ['price-basic', '가사서비스는 얼마인가요?'],
+    ['use-scope', '가사서비스는 어디까지 해 주시나요?'],
+    ['book-today', '원하는 날짜에 바로 방문할 수 있나요?'],
+    ['use-tools', '청소 도구나 세제는 가져오시나요?'],
+    ['price-pay', '결제는 어떻게 하나요?'],
+    ['book-change', '예약 날짜를 바꾸거나 취소하려면요?']
+  ];
+  var sheet = null, lastFocus = null;
+  var mq = window.matchMedia ? window.matchMedia('(max-width:768px)') : { matches: false };
+
+  function build() {
+    var onFaq = /\/faq\.html$/.test(location.pathname);
+    var base = onFaq ? '' : './faq.html';
+    var css = '' +
+      '.nnr-fs{position:fixed;inset:0;z-index:10050;display:none;font-family:var(--nnr-font);}' +
+      '.nnr-fs.is-open{display:block;}' +
+      '.nnr-fs__dim{position:absolute;inset:0;background:rgba(0,0,0,.45);}' +
+      '.nnr-fs__panel{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#fff;border-radius:10px 10px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18);animation:nnrFsUp .22s ease;}' +
+      '@keyframes nnrFsUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}' +
+      '.nnr-fs__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}' +
+      '.nnr-fs__head b{display:block;font-size:19px;font-weight:800;color:var(--nnr-ink,#111);}' +
+      '.nnr-fs__head p{margin:4px 0 0;font-size:14px;color:var(--nnr-muted,#6b7280);}' +
+      '.nnr-fs__x{flex:0 0 auto;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--nnr-muted,#6b7280);cursor:pointer;}' +
+      '.nnr-fs__list{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--nnr-line,#e5e7eb);}' +
+      '.nnr-fs__list a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px;border-bottom:1px solid var(--nnr-line,#e5e7eb);font-size:16px;font-weight:600;color:var(--nnr-ink,#111);text-decoration:none;}' +
+      '.nnr-fs__list a::after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid #9ca3af;border-top:2px solid #9ca3af;transform:rotate(45deg);}' +
+      '.nnr-fs__all{display:block;margin:12px 0 0;padding:13px;text-align:center;font-size:15px;font-weight:700;color:var(--nnr-green-700,#025a00);border:1px solid var(--nnr-green-700,#025a00);border-radius:10px;text-decoration:none;}' +
+      '.nnr-fs__call{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;height:54px;border-radius:10px;background:var(--nnr-green-700,#025a00);color:#fff;font-size:16px;font-weight:800;text-decoration:none;}' +
+      '.nnr-fs__note{margin:8px 0 0;text-align:center;font-size:13px;color:var(--nnr-muted,#6b7280);}' +
+      'html.nnr-fs-open,html.nnr-fs-open body{overflow:hidden;}';
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var list = QS.map(function (q) { return '<li><a href="' + base + '#' + q[0] + '">' + q[1] + '</a></li>'; }).join('');
+    sheet = document.createElement('div');
+    sheet.className = 'nnr-fs';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'nnrFsTitle');
+    sheet.innerHTML =
+      '<div class="nnr-fs__dim" data-fs-close></div>' +
+      '<div class="nnr-fs__panel">' +
+        '<div class="nnr-fs__head"><div><b id="nnrFsTitle">전화하시기 전에 확인해 보세요</b><p>많이 물어보시는 질문은 바로 답을 볼 수 있어요.</p></div>' +
+        '<button type="button" class="nnr-fs__x" data-fs-close aria-label="닫기">&times;</button></div>' +
+        '<ul class="nnr-fs__list">' + list + '</ul>' +
+        '<a class="nnr-fs__all" href="' + (base || '#') + '">자주 묻는 질문 전체 보기</a>' +
+        '<a class="nnr-fs__call" href="' + TEL + '">그래도 궁금하면 전화하기 02-6348-0851</a>' +
+        '<p class="nnr-fs__note">통화 중이거나 받지 못한 전화는 확인 후 다시 연락드립니다.</p>' +
+      '</div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', function (e) {
+      if (e.target.closest('[data-fs-close]')) { close(); return; }
+      var a = e.target.closest('.nnr-fs__list a, .nnr-fs__all');
+      if (a && onFaq) {
+        close();
+        if (a.classList.contains('nnr-fs__all')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('is-open')) close(); });
+  }
+  function open() {
+    if (!sheet) build();
+    lastFocus = document.activeElement;
+    sheet.classList.add('is-open');
+    document.documentElement.classList.add('nnr-fs-open');
+    var f = sheet.querySelector('.nnr-fs__list a'); if (f) f.focus({ preventScroll: true });
+  }
+  function close() {
+    sheet.classList.remove('is-open');
+    document.documentElement.classList.remove('nnr-fs-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-faq-first]');
+    if (!a || !mq.matches) return;
+    e.preventDefault();
+    open();
+  });
+})();
+
+/* 2026-12-10: 다국어(한국어·English·中文·Tiếng Việt·日本語) - 상단 메뉴 언어 버튼과 번역은 js/i18n.js */
+(function () {
+  if (document.querySelector('script[src*="js/i18n.js"]')) return;
+  var s = document.createElement('script');
+  s.src = './js/i18n.js?v=20261210';
+  s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
 })();

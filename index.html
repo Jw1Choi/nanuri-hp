@@ -12,7 +12,7 @@
   <meta name="google-site-verification" content="구글_인증코드_여기에" />
 
    <!-- Canonical (대표 URL로 고정) -->
-  <link rel="canonical" href="https://nanuricoop.co.kr" />
+  <link rel="canonical" href="https://nanuricoop.co.kr/" />
 
   <!-- Favicon -->
   <link rel="icon" href="./img/favicon.png" sizes="any">
@@ -35,22 +35,23 @@
   <meta property="og:site_name" content="나누리사회적협동조합" />
   <meta property="og:title" content="나누리사회적협동조합" />
   <meta property="og:description" content="나누리사회적협동조합 — 복지의 사각지대 | 고령화 시대 주거·돌봄의 문제를 해결합니다." />
-  <meta property="og:image" content="./video/na-01.png" />
-  <meta property="og:url" content="https://nanuricoop.co.kr" />
+  <meta property="og:image" content="https://nanuricoop.co.kr/video/na-01.png" />
+  <meta property="og:url" content="https://nanuricoop.co.kr/" />
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="나누리사회적협동조합" />
   <meta name="twitter:description" content="나누리사회적협동조합 — 복지의 사각지대 | 고령화 시대 주거·돌봄의 문제를 해결합니다." />
-  <meta name="twitter:image" content="./video/na-01.png" />
+  <meta name="twitter:image" content="https://nanuricoop.co.kr/video/na-01.png" />
 
   <meta itemprop="name" content="나누리사회적협동조합" />
   <meta itemprop="description" content="나누리사회적협동조합 — 복지의 사각지대 | 고령화 시대 주거·돌봄의 문제를 해결합니다." />
-  <meta itemprop="image" content="./video/na-01.png" />
+  <meta itemprop="image" content="https://nanuricoop.co.kr/video/na-01.png" />
 
   <title>나누리사회적협동조합</title>
 
   <link href="./css/reset.css" rel="stylesheet" type="text/css" />
   <!-- <link href="./css/style.css" rel="stylesheet" type="text/css" /> -->
+  <link rel="preload" as="image" href="./img/na-03-poster.jpg">
 </head>
 
 <body>
@@ -58,7 +59,8 @@
 
   <script src="./menu3.js"></script>
 
-<section id="nwHero" aria-label="Norwegian Wood Hero" data-video-pos="center">
+<div id="nnrHeroScroll">
+<section id="nwHero" aria-label="메인 첫 화면" data-video-pos="center">
   <style>
     /* ================= Scope: #nwHero only ================= */
     #nwHero {
@@ -66,7 +68,7 @@
       --muted: rgba(255, 255, 255, .88);
       --slideDur: 8000ms;
       --logoBarH: 84px;
-      font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: var(--nnr-font);
       position: relative;
       overflow: hidden;
       color: #fff;
@@ -277,7 +279,7 @@
     }
 
     #nwHero .eyebrow {
-      font-family: 'Presentation-5';
+      font-family: var(--nnr-font);
       font-size: 1rem;
       color: var(--muted);
       margin-bottom: 10px;
@@ -711,12 +713,152 @@
         transition: none;
       }
     }
-  </style>
+  
+    /* ===== 2026-12-09 첫 화면 고정 안내(영상은 그대로, 글·버튼만 고정) ===== */
+    #nwHero .content{display:none !important;}
+    #nwHero .slides{min-height:820px;}
+    #nwHero .vignette::before{
+      background:linear-gradient(90deg,rgba(12,30,18,.82) 0%,rgba(12,30,18,.58) 40%,rgba(12,30,18,.12) 70%,rgba(12,30,18,0) 100%);
+    }
+    #nwHero .nnrHero{
+      position:absolute;z-index:10;
+      left:clamp(20px,5.5vw,96px);top:50%;
+      transform:translateY(calc(-50% - var(--logoBarH) / 2));
+      width:min(640px,calc(100vw - 40px));
+      color:#fff;text-align:left;
+      animation:nnrHeroIn .9s ease backwards;
+    }
+    @keyframes nnrHeroIn{from{opacity:0;transform:translateY(calc(-50% - var(--logoBarH) / 2 + 24px));}to{opacity:1;}}
+    #nwHero .nnrHero-pill{
+      margin:0 0 18px;padding:0 0 0 12px;border-left:3px solid var(--nnr-highlight,#e6cf9f);
+      font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;color:rgba(255,255,255,.9);
+    }
+    #nwHero .nnrHero-title{
+      margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.28;font-weight:800;letter-spacing:-0.03em;
+      text-shadow:0 2px 10px rgba(0,0,0,.25);
+    }
+    #nwHero .nnrHero-title em{font-style:normal;color:var(--nnr-highlight,#e6cf9f);}
+    #nwHero .nnrHero-sub{margin:18px 0 30px;font-size:clamp(15px,1.3vw,19px);line-height:1.7;color:rgba(255,255,255,.92);}
+    #nwHero .nnrHero-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px;padding:0;list-style:none;}
+    #nwHero .nnrHero-svc a{
+      display:block;height:100%;padding:16px 18px;border-radius:10px;background:#fff;
+      color:var(--nnr-green-900,#1f3b2a);text-decoration:none;font-size:18px;font-weight:800;
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    #nwHero .nnrHero-svc a:hover{background:var(--nnr-green-100,#e8f1ea);}
+    #nwHero .nnrHero-svc small{display:block;margin-top:4px;font-size:13.5px;font-weight:500;color:var(--nnr-muted,#6b7280);}
+    #nwHero .nnrHero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+    #nwHero .nnrHero-cta a{
+      display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:10px;
+      font-size:18px;font-weight:800;text-decoration:none;
+    }
+    #nwHero .nnrHero-call{background:var(--nnr-green-700,#025a00);color:#fff;font-weight:800;}
+    #nwHero .nnrHero-call:hover{background:#05401e;}
+    #nwHero .nnrHero-book{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);}
+    #nwHero .nnrHero-cta svg{width:20px;height:20px;}
+    #nwHero .nnrHero-note{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.8);}
+    @media (max-width:768px){
+      #nwHero .slides{height:100svh;min-height:760px;}
+      #nwHero .vignette::before{
+        background:linear-gradient(180deg,rgba(12,30,18,.35) 0%,rgba(12,30,18,.62) 35%,rgba(12,30,18,.88) 75%,rgba(12,30,18,.9) 100%);
+      }
+      #nwHero .nnrHero{top:96px;left:18px;width:calc(100vw - 36px);transform:none;animation:none;}
+      #nwHero .nnrHero-pill{font-size:13px;margin-bottom:14px;padding-left:10px;}
+      #nwHero .nnrHero-sub{margin:12px 0 18px;}
+      #nwHero .nnrHero-sub br{display:none;}
+      #nwHero .nnrHero-svc{grid-template-columns:1fr;gap:8px;}
+      #nwHero .nnrHero-svc a{padding:12px 16px;font-size:16.5px;}
+      #nwHero .nnrHero-svc small{display:inline;margin:0 0 0 8px;font-size:13px;}
+      /* 휴대폰은 하단 상담 바에 전화·예약 버튼이 있으므로 여기선 숨김 */
+      #nwHero .nnrHero-cta,#nwHero .nnrHero-note{display:none;}
+      #nwHero .scrollHint{display:none;}
+      #nwHero .licenseBadge{bottom:calc(var(--logoBarH) + 14px);}
+    }
+    /* 2026-12-09: 서비스 흰 박스 → 박스 없는 한 줄 글자 바로가기 (영상이 가려지지 않게) */
+    @media (min-width:769px){
+      #nwHero .nnrHero-svc{display:flex;flex-wrap:wrap;gap:0;margin:0 0 26px;border-top:1px solid rgba(255,255,255,.28);padding-top:16px;}
+      #nwHero .nnrHero-svc li{display:flex;align-items:center;}
+      #nwHero .nnrHero-svc li+li::before{content:"";width:1px;height:14px;margin:0 18px;background:rgba(255,255,255,.4);}
+      #nwHero .nnrHero-svc a{display:inline;height:auto;padding:0;border-radius:0;background:none !important;color:#fff;font-size:17px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.35);border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;}
+      #nwHero .nnrHero-svc a:hover{color:var(--nnr-highlight,#e6cf9f);border-bottom-color:currentColor;}
+      #nwHero .nnrHero-svc small{display:none;}
+      #nwHero .nnrHero-svc .nh-faq a{color:var(--nnr-highlight,#e6cf9f);}
+      #nwHero .nnrHero-svc{flex-wrap:nowrap;white-space:nowrap;width:max-content;max-width:calc(100vw - 140px);}
+      #nwHero .nnrHero-svc li+li::before{margin:0 14px;}
+      #nwHero .nnrHero-svc a{font-size:16px;}
+    }
+    /* 2026-12-09: "이어서 해 드립니다" 삭제, "한 곳에서 한 번에"를 크게 강조 */
+    #nwHero .nnrHero-title em.nh-big{display:block;margin-top:6px;font-size:1.4em;white-space:nowrap;line-height:1.12;font-weight:900;letter-spacing:-0.04em;}
+    /* 2026-12-10: "나누리에서 한 번에" — 단색 아이보리, 한 글자씩 아래에서 차분히 올라옴 */
+    #nwHero .nnrHero-title em.nh-big{color:#f3e9d2;}
+    #nwHero .nnrHero-title em.nh-big .ch{display:inline-block;opacity:0;transform:translateY(.45em);
+      animation:nhCharUp .7s cubic-bezier(.25,.7,.3,1) forwards;animation-delay:calc(1s + var(--i) * .06s);}
+    #nwHero .nnrHero-title em.nh-big .sp{display:inline-block;width:.22em;}
+    @keyframes nhCharUp{to{opacity:1;transform:none;}}
+    @media (prefers-reduced-motion: reduce){
+      #nwHero .nnrHero-title em.nh-big .ch{animation:none;opacity:1;transform:none;}
+    }
+    @media (max-width:768px){ #nwHero .nnrHero-title em.nh-big{font-size:1.18em;} }
+    /* 2026-12-10: 첫 화면 심플하게 — 제목·버튼 2개·자주 묻는 질문 링크만 */
+    #nwHero .nnrHero-title{margin-bottom:56px;}
+    #nwHero .nnrHero-faq{display:inline-block;margin-top:18px;font-size:15px;font-weight:600;color:rgba(255,255,255,.88);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;}
+    #nwHero .nnrHero-faq:hover{color:#fff;border-bottom-color:#fff;}
+    @media (max-width:768px){
+      #nwHero .nnrHero-title{margin-bottom:0;}
+      #nwHero .nnrHero-faq{margin-top:20px;font-size:14.5px;}
+    }
+    /* 노트북처럼 세로가 짧은 화면: 글 간격을 줄여 아래 인가증 칩과 겹치지 않게 */
+    @media (min-width:769px) and (max-height:880px){
+      #nwHero .nnrHero-title{font-size:clamp(30px,3.2vw,44px);}
+      #nwHero .nnrHero-pill{margin-bottom:12px;}
+      #nwHero .nnrHero-sub{margin:12px 0 20px;}
+      #nwHero .nnrHero-note{margin-top:10px;}
+    }
+    /* 상단 로고·메뉴가 영상 위에서 잘 보이도록 위쪽만 살짝 어둡게 + 글을 조금 아래로 */
+    #nwHero::after{content:"";position:absolute;left:0;right:0;top:0;height:180px;z-index:9;pointer-events:none;
+      background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 100%);}
+    @media (min-width:769px){
+      #nwHero .nnrHero{top:calc(50% + 36px);}
+    }
+    @media (max-width:768px){
+      #nwHero::after{height:130px;}
+      #nwHero .nnrHero{top:auto;bottom:calc(var(--logoBarH) + 28px);}
+      /* 휴대폰: 제목은 로고 바로 아래, 버튼 박스는 빼고 영상이 보이게 (전화는 하단 바) */
+      #nwHero .nnrHero{top:104px !important;bottom:auto !important;}
+      #nwHero .nnrHero-pill{display:none;}
+      #nwHero .nnrHero-title{font-size:28px;line-height:1.32;}
+      #nwHero .nnrHero-sub{display:block;font-size:14.5px;margin:12px 0 0;}
+      #nwHero .nnrHero-sub br{display:none;}
+      #nwHero .nnrHero-svc{display:none;}
+      #nwHero .vignette::before{
+        background:linear-gradient(180deg,rgba(12,30,18,.85) 0%,rgba(12,30,18,.6) 32%,rgba(12,30,18,.12) 60%,rgba(12,30,18,0) 100%) !important;
+      }
+    }
+    /* ===== 스크롤하면 글이 사라지고 영상이 밝게 보이는 효과 (2026-12-09) ===== */
+    #nnrHeroScroll{position:relative;height:190vh;}
+    #nnrHeroScroll > #nwHero{position:sticky;top:0;}
+    #nwHero{--nh-p:0;}
+    #nwHero .nnrHero{opacity:calc(1 - var(--nh-p) * 2.2);margin-top:calc(var(--nh-p) * -60px);}
+    #nwHero .vignette{opacity:calc(1 - var(--nh-p) * 1.6);}
+    #nwHero .scrollHint{opacity:calc(1 - var(--nh-p) * 2.5);}
+    /* 설립인가증 칩은 글과 겹치지 않도록 글이 사라진 뒤에 나타남 */
+    #nwHero .licenseBadge{opacity:calc(var(--nh-p) * 3 - 1.2);visibility:hidden;}
+    #nwHero.nh-faded .licenseBadge{visibility:visible;}
+    #nwHero.nh-faded .nnrHero,#nwHero.nh-faded .scrollHint{pointer-events:none;visibility:hidden;}
+    @media (prefers-reduced-motion: reduce){#nnrHeroScroll{height:auto;}#nnrHeroScroll > #nwHero{position:relative;}#nwHero{--nh-p:0 !important;}}
+    /* ===== 휴대폰: 화면을 꽉 채우되, 영상마다 사람이 나오는 쪽(--fx)이 보이게 (2026-12-09) ===== */
+    @media (max-width:768px){
+      #nwHero .slide .vimeoFrame iframe{left:var(--fx,50%) !important;transform:translate(calc(var(--fx,50%) * -1),-50%) !important;}
+      #nwHero .slide .vimeoFrame video{object-position:var(--fx,50%) 50%;transition:object-position 1.2s ease;}
+      #nwHero .slide .vimeoPoster{background-position:var(--fx,50%) 50% !important;}
+    }
+    @media (prefers-reduced-motion: reduce){#nwHero .nnrHero{animation:none;}}
+</style>
 
   <div class="slides">
     <!-- ✅ 1번 슬라이드: 로컬 mp4 -->
     <div class="slide" data-eyebrow="나누리사회적협동조합" data-title="복지의 사각지대<br>고령화 시대의<br>주거·돌봄 문제를 해결합니다" data-type="local-video"
-      data-poster="./img/about-page.jpg" data-local-src="./video/na-03.mp4">
+      data-poster="./img/na-03-poster.jpg" style="--fx:52%" data-local-src="./video/na-03-web.mp4">
       <div class="media">
         <div class="vimeoCover">
           <div class="vimeoPoster" aria-hidden="true"></div>
@@ -730,7 +872,7 @@
 
     <!-- 2번: Vimeo -->
     <div class="slide" data-eyebrow="나누리사회적협동조합" data-title="고령화 및 노인 빈곤으로<br>늘어만 가는 노인 주거 문제" data-type="video"
-      data-poster="./img/i5.jpg">
+      data-poster="./img/i5.jpg" style="--fx:72%">
       <div class="media">
         <div class="vimeoCover">
           <div class="vimeoPoster" aria-hidden="true"></div>
@@ -745,7 +887,7 @@
 
     <!-- 3번: Vimeo -->
     <div class="slide" data-eyebrow="나누리사회적협동조합" data-title="가사・정리수납・집수리까지<br>주거 문제 통합 솔루션"
-      data-type="video" data-poster="./img/na-01.png">
+      data-type="video" data-poster="./video/na-01.png" style="--fx:50%">
       <div class="media">
         <div class="vimeoCover">
           <div class="vimeoPoster" aria-hidden="true"></div>
@@ -760,7 +902,7 @@
 
     <!-- 4번: Vimeo -->
     <div class="slide" data-eyebrow="나누리사회적협동조합" data-title="서울시 및 여러 지자체와<br>세상을 바꿔가고 있습니다" data-type="video"
-      data-poster="./img/na-03.png">
+      data-poster="./video/na-03.png" style="--fx:50%">
       <div class="media">
         <div class="vimeoCover">
           <div class="vimeoPoster" aria-hidden="true"></div>
@@ -775,7 +917,7 @@
 
     <!-- 5번: Vimeo -->
     <div class="slide" data-eyebrow="나누리사회적협동조합" data-title="누적 2,000 가구 문제해결!<br>고용노동부 가사서비스 제공기관" data-type="video"
-      data-poster="./img/na-04.png">
+      data-poster="./video/na-04.png" style="--fx:50%">
       <div class="media">
         <div class="vimeoCover">
           <div class="vimeoPoster" aria-hidden="true"></div>
@@ -820,6 +962,16 @@
   <div class="content">
     <span class="eyebrow"></span>
     <h2 class="title"></h2>
+  </div>
+
+  <!-- 2026-12-09: 첫 화면 고정 안내 (영상은 위 슬라이드 그대로 돌아갑니다) -->
+  <div class="nnrHero">
+    <h1 class="nnrHero-title">가사부터 집수리·돌봄까지,<em class="nh-big" aria-label="나누리에서 한 번에"><span aria-hidden="true"><span class="ch" style="--i:0">나</span><span class="ch" style="--i:1">누</span><span class="ch" style="--i:2">리</span><span class="ch" style="--i:3">에</span><span class="ch" style="--i:4">서</span><span class="sp"></span><span class="ch" style="--i:5">한</span><span class="sp"></span><span class="ch" style="--i:6">번</span><span class="ch" style="--i:7">에</span></span></em></h1>
+    <div class="nnrHero-cta">
+      <a class="nnrHero-call" href="tel:02-6348-0851"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>전화 상담 02-6348-0851</a>
+      <a class="nnrHero-book" href="https://nnrcoop.housekeeping.co.kr/" target="_blank" rel="noopener noreferrer">가사 예약하기</a>
+    </div>
+    <a class="nnrHero-faq" href="./faq.html">자주 묻는 질문 먼저 보기 <span aria-hidden="true">→</span></a>
   </div>
 
   <button class="scrollHint" type="button" aria-label="아래로 스크롤">
@@ -1254,6 +1406,60 @@
   </script>
 </section>
 
+</div>
+<script>
+/* 첫 화면: 스크롤 진행도(0~1)를 --nh-p 로 넘겨 글은 사라지고 영상은 밝아지게 */
+(function(){
+  var wrap=document.getElementById('nnrHeroScroll'), hero=document.getElementById('nwHero');
+  if(!wrap||!hero) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var total=wrap.offsetHeight-window.innerHeight;
+    var p=total>0?Math.min(1,Math.max(0,-wrap.getBoundingClientRect().top/total)):0;
+    hero.style.setProperty('--nh-p',p.toFixed(3));
+    hero.classList.toggle('nh-faded',p>0.45);
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+
+<script>
+/* 휴대폰: 첫 영상(로컬)은 장면마다 사람 위치가 달라서, 재생 시간에 맞춰 보이는 위치를 옮김 */
+(function(){
+  var slide=document.querySelector('#nwHero .slide[data-type="local-video"]');
+  var v=slide&&slide.querySelector('video'); if(!v) return;
+  var mq=window.matchMedia('(max-width:768px)');
+  /* [초, 가로 위치%] — 0~1.5초 조끼 입은 분들, 2초 사다리·어르신, 3~6초 옷 정리, 6.2~9초 주방(여성 오른쪽 66%), 9초~ 거실 청소 */
+  var keys=[[0,52],[1.6,42],[3.2,33],[6.1,66],[8.95,45]];
+  var last='';
+  v.addEventListener('timeupdate',function(){
+    if(!mq.matches){ if(last){v.style.objectPosition='';last='';} return; }
+    var t=v.currentTime,x=keys[0][1];
+    for(var i=0;i<keys.length;i++){ if(t>=keys[i][0]) x=keys[i][1]; }
+    var val=x+'% 50%'; if(val!==last){v.style.objectPosition=val;last=val;}
+  });
+})();
+</script>
+<!-- 2026-12-09: 첫 화면 바로 아래 숫자 띠 -->
+<section id="nnrTrust" aria-label="나누리 실적">
+  <style>
+    #nnrTrust{background:var(--nnr-soft,#f6f5f1);border-bottom:1px solid var(--nnr-line,#e5e7eb);font-family:var(--nnr-font);}
+    #nnrTrust ul{display:flex;justify-content:center;max-width:var(--nnr-content,1120px);margin:0 auto;padding:0;list-style:none;}
+    #nnrTrust li{flex:1;text-align:center;padding:24px 10px;font-size:15px;color:var(--nnr-text,#374151);}
+    #nnrTrust b{display:block;margin-bottom:4px;font-size:24px;font-weight:800;color:var(--nnr-green-700,#025a00);}
+    @media (max-width:768px){#nnrTrust li{padding:16px 4px;font-size:12.5px;}#nnrTrust b{font-size:17px;}}
+  </style>
+  <ul>
+    <li><b>2,000가구</b>누적 주거 문제 해결</li>
+    <li><b>5년</b>사업 수행 이력</li>
+    <li><b>정부인증</b>가사서비스 제공기관</li>
+  </ul>
+</section>
+
  
 <section id="HeroScroll">
   <style>
@@ -1266,7 +1472,7 @@
       --iaan-text-sub: rgba(255,255,255,0.88);
       position: relative;
       width: 100%;
-      font-family: 'Noto Sans KR', 'Pretendard', -apple-system, sans-serif;
+      font-family: var(--nnr-font);
       -webkit-font-smoothing: antialiased;
       overflow: visible;
       background-color: #1a1a1a;
@@ -1282,6 +1488,10 @@
       z-index: 1;
       background-color: #1a1a1a;
       contain: layout paint;
+    }
+    /* 2026-12-10: 화면이 처음보다 길어져도(주소창 숨김·창 크기 변경) 사진 아래가 비지 않게 */
+    @supports (height: 100lvh) {
+      #HeroScroll .iaan-stage { height: max(var(--iaan-vh, 100vh), 100lvh); }
     }
  
     /* 전체 스크롤 길이는 JS가 패널 수에 맞춰 계산해서 넣습니다.
@@ -1907,7 +2117,8 @@
  
       /* 가로폭이 실제로 바뀐 경우에만 재계산 */
       window.addEventListener('resize', function () {
-        if (window.innerWidth !== lastWidth) {
+        /* 가로폭이 바뀌었거나, 세로가 주소창 변화(약 150px)보다 크게 바뀐 경우 재계산 */
+        if (window.innerWidth !== lastWidth || Math.abs(window.innerHeight - lockedVh) > 150) {
           lastWidth = window.innerWidth;
           computeLayout();
           prevState = [];
@@ -1938,7 +2149,7 @@
       --row: clamp(190px, 21vw, 248px);
       --fade: .85s;                 /* 비포↔애프터 전환 속도 */
       --ink:#0f172a; --line:#e5e7eb; --brand:#0b4a8b; --muted:#6b7280;
-      font-family: Pretendard, "Noto Sans KR", "Noto Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: var(--nnr-font);
       max-width: 1200px; margin: 0 auto; padding: 20px 10px 36px; color:var(--ink);
       /* [FIX] 내부 리플로우가 바깥 문서 스크롤 위치에 영향을 주지 않도록 격리 */
       contain: layout style;
@@ -1999,7 +2210,7 @@
     #mosaicGalleryLite .ba-tag{
       position:absolute; left:10px; top:10px; z-index:2;
       display:grid; place-items:center;
-      padding:5px 11px; border-radius:999px;
+      padding:5px 11px; border-radius:10px;
       font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff;
       background:rgba(15,23,42,.72);
       transition: background .35s ease;
@@ -2065,7 +2276,7 @@
        ============================================================ */
     #mglLightbox{
       --ink:#0f172a; --brand:#0b4a8b; --muted:#6b7280;
-      font-family: Pretendard, "Noto Sans KR", "Noto Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: var(--nnr-font);
       position:fixed; inset:0; z-index:2147483647;
       display:none; align-items:center; justify-content:center;
       padding: clamp(10px, 2vw, 24px);
@@ -2106,7 +2317,7 @@
     }
     #mglLightbox .lb-chip{
       position:absolute; left:10px; top:10px;
-      padding:5px 11px; border-radius:999px;
+      padding:5px 11px; border-radius:10px;
       font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff;
       background:rgba(15,23,42,.75);
     }
@@ -2521,59 +2732,39 @@
 <!-- ===================== 4. BEFORE / AFTER 시공 사례 ===================== -->
 <section id="nnrRepairBA">
 <style>
+/* 시공 전후 비교 — 나누리 공통 색상(초록)으로 정리, 알약 배지·그라데이션 제거 */
 #nnrRepairBA{
-  --rp-blue:#1e40af;
-  --rp-blue-2:#3b82f6;
-  --rp-red:#dc2626;
-  --rp-navy:#0f172a;
-  --rp-text:#334155;
-  --rp-line:#e5eefc;
   background:#fff;
-  padding:46px 20px 20px;
+  padding:64px 20px 32px;
   box-sizing:border-box;
-  font-family:'Pretendard','Noto Sans KR',sans-serif;
+  font-family:var(--nnr-font);
+  color:var(--nnr-text);
 }
 #nnrRepairBA,#nnrRepairBA *{box-sizing:border-box;}
+#nnrRepairBA .ba-wrap{max-width:1120px;margin:0 auto;}
 
-#nnrRepairBA .ba-wrap{max-width:1180px;margin:0 auto;}
-
-#nnrRepairBA .ba-head{margin-bottom:22px;}
-#nnrRepairBA .ba-kicker{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
-  background:#eff6ff;color:var(--rp-blue);font-size:13px;font-weight:900;letter-spacing:-.02em;margin-bottom:14px;
-}
+#nnrRepairBA .ba-head{margin-bottom:20px;}
+#nnrRepairBA .ba-kicker{display:block;margin-bottom:8px;color:var(--nnr-green-500);font-size:15px;font-weight:700;}
 #nnrRepairBA .ba-title{
-  margin:0;color:var(--rp-navy);font-size:clamp(26px,3.4vw,42px);line-height:1.25;
-  font-weight:900;letter-spacing:-.045em;word-break:keep-all;
+  margin:0;color:var(--nnr-ink);font-size:var(--nnr-fs-h2);line-height:1.35;
+  font-weight:800;letter-spacing:-.02em;word-break:keep-all;
 }
-#nnrRepairBA .ba-title .blue{color:var(--rp-blue);}
-#nnrRepairBA .ba-sub{
-  margin:14px 0 0;color:var(--rp-text);font-size:17px;line-height:1.8;font-weight:700;
-  letter-spacing:-.02em;max-width:840px;word-break:keep-all;
-}
+#nnrRepairBA .ba-title .blue{color:inherit;}
+#nnrRepairBA .ba-sub{margin:12px 0 0;font-size:17px;line-height:1.75;max-width:760px;word-break:keep-all;}
 
-#nnrRepairBA .ba-tabs{
-  display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px;
-}
+#nnrRepairBA .ba-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0 16px;border-bottom:1px solid var(--nnr-line);}
 #nnrRepairBA .ba-tab{
-  appearance:none;border:1px solid var(--rp-line);background:#fff;cursor:pointer;
-  min-height:46px;padding:11px 18px;border-radius:999px;
-  color:#475569;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;
-  transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+  appearance:none;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;
+  padding:12px 14px;margin-bottom:-1px;
+  color:var(--nnr-muted);font-family:inherit;font-size:16px;font-weight:600;
 }
-#nnrRepairBA .ba-tab:hover{border-color:rgba(59,130,246,.4);color:var(--rp-blue);}
-#nnrRepairBA .ba-tab[aria-selected="true"]{
-  background:linear-gradient(135deg,#2f44e0,#1d4ed8);border-color:transparent;color:#fff;
-  box-shadow:0 12px 24px rgba(47,68,224,.22);
-}
-#nnrRepairBA .ba-tab:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px;}
+#nnrRepairBA .ba-tab:hover{color:var(--nnr-green-900);}
+#nnrRepairBA .ba-tab[aria-selected="true"]{color:var(--nnr-green-900);border-bottom-color:var(--nnr-green-700);}
+#nnrRepairBA .ba-tab:focus-visible{outline:3px solid var(--nnr-green-500);outline-offset:2px;}
 
-#nnrRepairBA .ba-card{
-  border:1px solid var(--rp-line);border-radius:28px;background:#fff;overflow:hidden;
-  box-shadow:0 16px 40px rgba(15,23,42,.06);
-}
+#nnrRepairBA .ba-card{border:1px solid var(--nnr-line);border-radius:12px;background:#fff;overflow:hidden;}
 #nnrRepairBA .ba-stage{
-  position:relative;width:100%;aspect-ratio:16/10;background:#eef2f7;
+  position:relative;width:100%;aspect-ratio:16/10;background:var(--nnr-soft);
   overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;
 }
 #nnrRepairBA .ba-layer{position:absolute;inset:0;}
@@ -2581,77 +2772,64 @@
 #nnrRepairBA .ba-layer.before{clip-path:inset(0 calc(100% - var(--ba-pos,50%)) 0 0);}
 
 #nnrRepairBA .ba-chip{
-  position:absolute;top:16px;z-index:3;padding:8px 14px;border-radius:999px;
-  font-size:13px;font-weight:900;letter-spacing:.04em;color:#fff;pointer-events:none;
-  backdrop-filter:blur(6px);
+  position:absolute;top:12px;z-index:3;padding:3px 10px;border-radius:4px;
+  font-size:13px;font-weight:700;color:#fff;pointer-events:none;background:rgba(0,0,0,.6);
 }
-#nnrRepairBA .ba-chip.b{left:16px;background:rgba(15,23,42,.72);}
-#nnrRepairBA .ba-chip.a{right:16px;background:rgba(29,78,216,.82);}
+#nnrRepairBA .ba-chip.b{left:12px;}
+#nnrRepairBA .ba-chip.a{right:12px;background:rgba(7,83,39,.85);}
 
 #nnrRepairBA .ba-divider{
   position:absolute;top:0;bottom:0;left:var(--ba-pos,50%);width:3px;z-index:4;
-  background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.14);transform:translateX(-50%);pointer-events:none;
+  background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);transform:translateX(-50%);pointer-events:none;
 }
 #nnrRepairBA .ba-handle{
   position:absolute;top:50%;left:var(--ba-pos,50%);z-index:5;
-  width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:none;
-  background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.28);
+  width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:none;
+  background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);
   display:flex;align-items:center;justify-content:center;gap:3px;cursor:ew-resize;padding:0;
 }
-#nnrRepairBA .ba-handle:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px;}
-#nnrRepairBA .ba-handle span{
-  display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;
-}
-#nnrRepairBA .ba-handle span.l{border-right:8px solid #1d4ed8;}
-#nnrRepairBA .ba-handle span.r{border-left:8px solid #1d4ed8;}
+#nnrRepairBA .ba-handle:focus-visible{outline:3px solid var(--nnr-green-500);outline-offset:3px;}
+#nnrRepairBA .ba-handle span{display:block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;}
+#nnrRepairBA .ba-handle span.l{border-right:8px solid var(--nnr-green-700);}
+#nnrRepairBA .ba-handle span.r{border-left:8px solid var(--nnr-green-700);}
 
 #nnrRepairBA .ba-hint{
-  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;
-  padding:9px 15px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;
-  font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;pointer-events:none;
-  transition:opacity .35s ease;
+  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;
+  padding:6px 12px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;
+  font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .35s ease;
 }
 #nnrRepairBA .ba-hint.hide{opacity:0;}
 
-#nnrRepairBA .ba-body{padding:24px 26px 26px;}
-#nnrRepairBA .ba-case-title{margin:0 0 10px;color:var(--rp-navy);font-size:24px;line-height:1.35;font-weight:900;letter-spacing:-.035em;word-break:keep-all;}
-#nnrRepairBA .ba-case-desc{margin:0;color:var(--rp-text);font-size:16px;line-height:1.8;font-weight:700;letter-spacing:-.02em;word-break:keep-all;}
-#nnrRepairBA .ba-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
-#nnrRepairBA .ba-meta span{
-  padding:9px 14px;border-radius:999px;background:#f8fbff;border:1px solid #dbeafe;
-  color:var(--rp-blue);font-size:14px;font-weight:800;letter-spacing:-.02em;
-}
-#nnrRepairBA .ba-meta span.red{background:#fff7f7;border-color:#fee2e2;color:var(--rp-red);}
+#nnrRepairBA .ba-body{padding:22px 24px 24px;}
+#nnrRepairBA .ba-case-title{margin:0 0 8px;color:var(--nnr-ink);font-size:var(--nnr-fs-h3);line-height:1.4;font-weight:700;word-break:keep-all;}
+#nnrRepairBA .ba-case-desc{margin:0;font-size:16px;line-height:1.75;word-break:keep-all;}
+#nnrRepairBA .ba-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;}
+#nnrRepairBA .ba-meta span{color:var(--nnr-green-700);font-size:14px;font-weight:600;}
+#nnrRepairBA .ba-meta span.red{color:var(--nnr-green-700);}
 
 #nnrRepairBA .ba-controls{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-top:20px;padding-top:18px;border-top:1px solid #eef2ff;
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--nnr-line);
 }
 #nnrRepairBA .ba-nav{display:flex;gap:8px;}
 #nnrRepairBA .ba-nav button{
-  appearance:none;cursor:pointer;width:44px;height:44px;border-radius:14px;
-  border:1px solid var(--rp-line);background:#fff;color:var(--rp-navy);
-  font-family:inherit;font-size:17px;font-weight:900;transition:background .2s ease,border-color .2s ease;
+  appearance:none;cursor:pointer;width:44px;height:44px;border-radius:8px;
+  border:1px solid var(--nnr-line);background:#fff;color:var(--nnr-ink);
+  font-family:inherit;font-size:18px;font-weight:700;
 }
-#nnrRepairBA .ba-nav button:hover{background:#f8fbff;border-color:rgba(59,130,246,.4);}
-#nnrRepairBA .ba-nav button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px;}
-#nnrRepairBA .ba-count{color:#64748b;font-size:15px;font-weight:800;letter-spacing:-.02em;}
+#nnrRepairBA .ba-nav button:hover{background:var(--nnr-green-100);border-color:var(--nnr-green-500);}
+#nnrRepairBA .ba-nav button:focus-visible{outline:3px solid var(--nnr-green-500);outline-offset:2px;}
+#nnrRepairBA .ba-count{color:var(--nnr-muted);font-size:15px;font-weight:600;}
 
-#nnrRepairBA .ba-note{
-  margin-top:16px;padding:15px 18px;border-radius:18px;background:#f8fbff;border:1px solid #dbeafe;
-  color:#475569;font-size:14px;line-height:1.7;font-weight:700;letter-spacing:-.02em;word-break:keep-all;
-}
+#nnrRepairBA .ba-note{margin-top:12px;color:var(--nnr-muted);font-size:14px;line-height:1.7;word-break:keep-all;}
 
 @media (max-width:768px){
-  #nnrRepairBA{padding:34px 16px 12px;}
-  #nnrRepairBA .ba-sub{font-size:15px;}
-  #nnrRepairBA .ba-card{border-radius:22px;}
+  #nnrRepairBA{padding:48px 16px 16px;}
+  #nnrRepairBA .ba-sub{font-size:16px;}
   #nnrRepairBA .ba-stage{aspect-ratio:4/3;}
-  #nnrRepairBA .ba-body{padding:20px 18px 22px;}
-  #nnrRepairBA .ba-case-title{font-size:20px;}
-  #nnrRepairBA .ba-case-desc{font-size:15px;}
-  #nnrRepairBA .ba-tab{font-size:14px;min-height:42px;padding:10px 15px;}
-  #nnrRepairBA .ba-handle{width:46px;height:46px;margin:-23px 0 0 -23px;}
+  #nnrRepairBA .ba-body{padding:18px 16px 20px;}
+  #nnrRepairBA .ba-tab{font-size:15px;padding:10px 10px;}
+  #nnrRepairBA .ba-handle{width:44px;height:44px;margin:-22px 0 0 -22px;}
 }
 </style>
 
@@ -2659,12 +2837,11 @@
   <div class="ba-head">
     <span class="ba-kicker">시공 전후 비교</span>
     <h2 class="ba-title">
-      말보다 확실한 <span class="blue">공사 전후 사진</span>으로<br>
-      직접 확인해 보세요
+      공사 전후 사진으로 확인해 보세요
     </h2>
     <p class="ba-sub">
-      가운데 손잡이를 좌우로 움직이면 같은 공간의 공사 전과 후가 바로 비교됩니다.
-      실제 안심 집수리 보조사업으로 진행한 시공 사례입니다.
+      나누리가 서울시 안심집수리 보조사업으로 시공한 실제 현장입니다.
+      사진 가운데 손잡이를 옆으로 밀면 공사 전과 후를 비교할 수 있습니다.
     </p>
   </div>
 
@@ -2759,8 +2936,8 @@
 
   /* 이미지가 아직 없을 때 깨져 보이지 않도록 안내용 이미지로 대체 */
   function placeholder(label,tone){
-    var bg = tone==='before' ? '#e2e8f0' : '#dbeafe';
-    var fg = tone==='before' ? '#475569' : '#1d4ed8';
+    var bg = tone==='before' ? '#e5e7eb' : '#e8f1ea';
+    var fg = tone==='before' ? '#4b5563' : '#025a00';
     var txt = tone==='before' ? 'BEFORE' : 'AFTER';
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750">'+
       '<rect width="100%" height="100%" fill="'+bg+'"/>'+
@@ -2890,11 +3067,11 @@
       --white:#fff; 
       --blue:#0b5ed7; 
       --bg:#0f0f10; 
-      --cardRadius:26px; 
+      --cardRadius:20px; 
       --gap:28px; 
       --shadow:0 14px 40px rgba(0,0,0,.5);
       --maxW:980px; 
-      font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; 
+      font-family:var(--nnr-font); 
       background:#fff; 
       padding:40px 18px 76px; 
       display:grid; 
@@ -2914,7 +3091,7 @@
     #withcareFeatureCards .title .l2{
       display:inline-block; font-size:50px; color:#111827;
       /* 파란 톤으로 쓰려면 아래 #ffe0a8 → #cfe7ff, color → #0b5ed7 */
-      background:linear-gradient(transparent 64%, #ffe0a8 64% 100%);
+      background:linear-gradient(transparent 64%, #f1e3c2 64% 100%); /* 2026-12-10 노랑→샴페인 */
       border-radius:2px; padding:0 .06em;
       margin-bottom:30px;
     }
@@ -3109,7 +3286,7 @@
       --highlight:#fff96b;
       --radius:14px;
       --gap:28px;
-      font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-family:var(--nnr-font);
       max-width:1200px;margin:0 auto;padding:80px 20px;
     }
 
@@ -3427,7 +3604,7 @@
 
       padding: 100px 0;
       background: var(--bg);
-      font-family: 'Pretendard', -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
+      font-family: var(--nnr-font);
       overflow: hidden;
     }
 
@@ -3695,7 +3872,7 @@
       width: min(980px, 100%);
       max-height: calc(100dvh - max(40px, env(safe-area-inset-top)) - max(40px, env(safe-area-inset-bottom)));
       min-height: 0;
-      border-radius: 24px;
+      border-radius: 20px;
       overflow: hidden;
       position: relative;
       z-index: 1;
@@ -3845,7 +4022,7 @@
       width: 18px;
       height: 2px;
       background: rgba(11, 18, 32, .72);
-      border-radius: 99px;
+      border-radius: 10px;
       transform-origin: center;
     }
 
@@ -4252,7 +4429,7 @@
       margin:0 auto;
       padding:60px 0 80px;
       background:#e7e5e1 !important;
-      font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','Pretendard',sans-serif;
+      font-family:var(--nnr-font);
       overflow:hidden;
     }
 
@@ -4298,9 +4475,9 @@
     #bookshelf-gallery .bsg-nav-btn{
       width:40px;
       height:40px;
-      border-radius:999px;
+      border-radius:10px;
       border:1px solid rgba(0,55,28,.25);
-      background:linear-gradient(180deg,#075327 0%,#003f1f 100%);
+      background:linear-gradient(180deg,#025a00 0%,#013f00 100%);
       color:#fff;
       font-size:25px;
       font-weight:900;
@@ -4464,8 +4641,8 @@
       min-width:108px;
       height:36px;
       padding:0 17px;
-      border-radius:999px;
-      background:linear-gradient(180deg,#075327 0%,#003f1f 100%);
+      border-radius:10px;
+      background:linear-gradient(180deg,#025a00 0%,#013f00 100%);
       color:#fff;
       font-size:12px;
       font-weight:900;
@@ -4488,7 +4665,7 @@
     }
 
     #bookshelf-gallery .bsg-card:hover .bsg-cover-sub{
-      background:linear-gradient(180deg,#0a6833 0%,#004722 100%);
+      background:linear-gradient(180deg,#037000 0%,#013f00 100%);
       color:#fff;
       transform:translateY(-3px);
     }
@@ -4609,7 +4786,7 @@
       justify-content:center;
       min-width:190px;
       padding:12px 34px;
-      border-radius:999px;
+      border-radius:10px;
       border:1px solid rgba(255,255,255,.12);
       background:#111;
       color:#fff;
@@ -4620,14 +4797,14 @@
     }
 
     #bookshelf-gallery .bsg-pdf-btn{
-      background:linear-gradient(180deg,#075327 0%,#003f1f 100%);
+      background:linear-gradient(180deg,#025a00 0%,#013f00 100%);
       color:#fff;
       border:1px solid rgba(255,255,255,.18);
       box-shadow:0 10px 24px rgba(0,55,28,.38);
     }
 
     #bookshelf-gallery .bsg-pdf-btn:hover{
-      background:linear-gradient(180deg,#0a6833 0%,#004722 100%);
+      background:linear-gradient(180deg,#037000 0%,#013f00 100%);
     }
 
     @media (max-width:820px){
@@ -5128,7 +5305,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       box-sizing: border-box;
       background: #e7e5e1;
       line-height: 0;            
-      font-family: "Noto Sans KR", "Pretendard", system-ui, -apple-system, sans-serif;
+      font-family: var(--nnr-font);
     }
     #yt-autoplay-reel *{ box-sizing: border-box; }
 
@@ -5200,7 +5377,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       gap: 1.4cqw;
       padding: 1.6cqw 2.6cqw;
       border: 1px solid rgba(255,255,255,.35);
-      border-radius: 999px;
+      border-radius: 10px;
       background: rgba(15,15,18,.62);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -5269,7 +5446,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       width: 1.8cqw; height: 1.8cqw;
       min-width: 7px; min-height: 7px;
       max-width: 10px; max-height: 10px;
-      border-radius: 999px;
+      border-radius: 10px;
       background: rgba(255,255,255,.4);
       transition: background .25s ease, transform .25s ease;
     }
@@ -5485,7 +5662,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       --excerpt-lines: 3;
       --excerpt-lh: 1.68;
       --text-min-h: 148px;
-      font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: var(--nnr-font);
       background: var(--bg);
       color: var(--ink);
       padding: 86px 20px;
@@ -5542,7 +5719,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
     #newsSlideSection .head-btn {
       width: 40px;
       height: 40px;
-      border-radius: 999px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, .92);
       color: rgba(11, 11, 11, .86);
@@ -5561,7 +5738,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       align-items: center;
       height: 40px;
       padding: 0 16px;
-      border-radius: 999px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, .92);
       color: rgba(11, 11, 11, .86);
@@ -5799,7 +5976,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       min-width: 160px;
       padding: 14px 20px;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 10px;
       background: #fff;
       color: var(--ink);
       font-size: 14px;
@@ -6409,7 +6586,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       --gap: 18px;
       --shadow: 0 10px 30px rgba(0, 0, 0, .08);
       --shadow2: 0 8px 22px rgba(0, 0, 0, .06);
-      font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: var(--nnr-font);
       background: var(--bg);
       color: var(--ink);
       padding: 86px 20px;
@@ -6464,7 +6641,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
     #youtubePopupGallerySection .head-btn {
       width: 40px;
       height: 40px;
-      border-radius: 999px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, .92);
       color: rgba(11, 11, 11, .86);
@@ -6680,7 +6857,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       min-width: 160px;
       padding: 14px 20px;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 10px;
       background: #fff;
       color: var(--ink);
       font-size: 14px;
@@ -6751,7 +6928,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       z-index: 3;
       width: 42px;
       height: 42px;
-      border-radius: 999px;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, .14);
       background: rgba(0, 0, 0, .55);
       color: #fff;
@@ -7418,7 +7595,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       --brightness:0.6;
 
       position:relative;
-      font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-family:var(--nnr-font);
       color:#fff;
       padding:120px 20px;
       overflow:hidden;
@@ -7470,7 +7647,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       backdrop-filter:blur(16px);
       -webkit-backdrop-filter:blur(16px);
       border:1px solid rgba(255,255,255,0.3);
-      border-radius:28px;
+      border-radius:20px;
       padding:40px 36px;
       box-shadow:0 18px 40px rgba(15,23,42,0.25);
     }
@@ -7482,7 +7659,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
     #inquirySection .type-tabs button{
       flex:1;padding:13px 0;
       font-size:1rem;font-weight:600;
-      border-radius:40px;cursor:pointer;
+      border-radius:10px;cursor:pointer;
       background:rgba(255,255,255,0.12);
       color:rgba(255,255,255,0.75);
       border:1px solid rgba(255,255,255,0.35);
@@ -7551,7 +7728,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       display:inline-flex;align-items:center;justify-content:center;
       width:100%;padding:16px 32px;
       font-size:1.05rem;font-weight:600;
-      border-radius:40px;
+      border-radius:10px;
       background:rgba(255,255,255,0.2);
       backdrop-filter:blur(10px);
       -webkit-backdrop-filter:blur(10px);
@@ -7589,7 +7766,7 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
     #inquirySection .privacy-modal .box{
       background:#fff;color:var(--ink);
       max-width:560px;width:100%;max-height:80vh;
-      border-radius:24px;overflow:hidden;
+      border-radius:20px;overflow:hidden;
       display:flex;flex-direction:column;
       box-shadow:0 24px 60px rgba(0,0,0,0.35);
     }
@@ -7630,13 +7807,13 @@ LONGER" data-img-src="./img/pos-8.jpg" data-pdf-url="https://drive.google.com/fi
       display:flex;gap:10px;justify-content:flex-end;
     }
     #inquirySection .privacy-modal .agreeBtn{
-      padding:11px 28px;border-radius:40px;border:none;cursor:pointer;
+      padding:11px 28px;border-radius:10px;border:none;cursor:pointer;
       background:var(--green);color:#fff;font-size:.95rem;font-weight:700;
       transition:background .25s ease;
     }
     #inquirySection .privacy-modal .agreeBtn:hover{background:var(--green-deep);}
     #inquirySection .privacy-modal .closeBtn2{
-      padding:11px 24px;border-radius:40px;cursor:pointer;
+      padding:11px 24px;border-radius:10px;cursor:pointer;
       background:#fff;color:#4b5563;border:1px solid #d1d5db;
       font-size:.95rem;font-weight:600;
     }

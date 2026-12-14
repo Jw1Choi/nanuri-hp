@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T06:55:32.397Z",
+  "updatedAt": "2026-11-17T00:59:36.903Z",
   "groups": [
     {
       "id": "g-about",
@@ -52,7 +52,7 @@
       "items": [
         {
           "id": "m-seoul-gasa",
-          "label": "서울형가사서비스",
+          "label": "가사서비스",
           "href": "./seoul-gasa.html",
           "newTab": false,
           "header": true,
@@ -60,7 +60,7 @@
         },
         {
           "id": "m-gasa",
-          "label": "일반가사특화서비스",
+          "label": "특화서비스",
           "href": "./gasa.html",
           "newTab": false,
           "header": true,
@@ -68,40 +68,16 @@
         },
         {
           "id": "m-seoul-housecare",
-          "label": "서울시안심집수리",
+          "label": "서울시 집수리",
           "href": "./seoul-housecare.html",
           "newTab": false,
           "header": true,
           "footer": true
         },
         {
-          "id": "m-housecare",
-          "label": "일반 집수리/인테리어",
-          "href": "./housecare.html",
-          "newTab": false,
-          "header": true,
-          "footer": true
-        },
-        {
-          "id": "m-care-repair",
-          "label": "한 번에 서비스",
-          "href": "./care-repair.html",
-          "newTab": false,
-          "header": true,
-          "footer": true
-        },
-        {
           "id": "m-mapo-care",
-          "label": "마포형 통합돌봄",
+          "label": "마포형통합돌봄",
           "href": "./mapo-care.html",
-          "newTab": false,
-          "header": true,
-          "footer": true
-        },
-        {
-          "id": "m-gasa-edu",
-          "label": "가사관리사 교육",
-          "href": "./gasa-edu.html",
           "newTab": false,
           "header": true,
           "footer": true
@@ -110,7 +86,7 @@
     },
     {
       "id": "g-apply",
-      "label": "온라인 신청",
+      "label": "신청·상담 방법",
       "href": "./online-program.html",
       "header": true,
       "footer": true,
