@@ -1,8 +1,26 @@
 {
   "version": 1,
-  "nextId": 38,
-  "updatedAt": "2026-11-30T08:10:54.553Z",
+  "nextId": 39,
+  "updatedAt": "2026-12-15T00:36:43.140Z",
   "items": [
+    {
+      "id": 38,
+      "slug": "notice-38",
+      "title": "나누리사회적협동조합, 서울시 '시니어 동행기업' 인증",
+      "excerpt": "나누리사회적협동조합이 2026년 12월 4일 서울시 **'시니어 동행기업'**으로 인증받았습니다. 이번 인증은 시니어 채용문화 확산과 지속 가능한 민간 일자리 확대에 기여한 성과를 인정받아 이루어졌습니다. 나누리는 앞으로도 시니어의 경험과 역량이 존중받는 일터를 만들고, 집수리 · 청소",
+      "date": "2026-12-11",
+      "thumb": "img/notice/202612/24935105-705e-44ee-841e-49b26a520c5d.jpg",
+      "pinned": false,
+      "showOnMain": true,
+      "hidden": false,
+      "externalLink": null,
+      "openExternal": false,
+      "author": "관리자",
+      "createdAt": "2026-12-15T00:36:43.140Z",
+      "updatedAt": "2026-12-15T00:36:43.140Z",
+      "img": "./img/notice/202612/24935105-705e-44ee-841e-49b26a520c5d.jpg",
+      "link": "./notice-38.html"
+    },
     {
       "id": 37,
       "slug": "notice-37",
