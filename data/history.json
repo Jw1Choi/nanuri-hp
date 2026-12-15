@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "",
+  "updatedAt": "2026-12-15T00:38:16.167Z",
   "items": [
     {
       "id": "h-1801",
@@ -316,6 +316,15 @@
       "org": "서울시",
       "text": "사회적기업 인증",
       "note": "",
+      "amount": null
+    },
+    {
+      "id": "h-qs3z6p99",
+      "year": "2026",
+      "month": "12",
+      "org": "서울시",
+      "text": "시니어 동행기업 인증",
+      "note": "제2026-018호",
       "amount": null
     }
   ]
