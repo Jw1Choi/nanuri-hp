@@ -1,39 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<!--  메인 페이지  -->
-	<url>
-		<loc>https://htuglobal.com/</loc>
-		<lastmod>2026-07-03</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>1.0</priority>
-	</url>
-	
-	<url>
-		<loc>https://htuglobal.com/introduce.html</loc>
-		<lastmod>2026-07-03</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	
-	<url>
-		<loc>https://htuglobal.com/ceo.html</loc>
-		<lastmod>2026-07-03</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	
-	<url>
-		<loc>https://htuglobal.com/vision.html</loc>
-		<lastmod>2026-07-03</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.6</priority>
-	</url>
-	
-	<url>
-		<loc>https://htuglobal.com/location.html</loc>
-		<lastmod>2026-07-03</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.6</priority>
-	</url>
+<!--  고정 페이지  -->
+  <url><loc>https://nanuricoop.co.kr/</loc><priority>1.0</priority></url>
+  <url><loc>https://nanuricoop.co.kr/about.html</loc><priority>0.8</priority></url>
+  <url><loc>https://nanuricoop.co.kr/seoul-gasa.html</loc><priority>0.9</priority></url>
+  <url><loc>https://nanuricoop.co.kr/gasa.html</loc><priority>0.9</priority></url>
+  <url><loc>https://nanuricoop.co.kr/seoul-housecare.html</loc><priority>0.9</priority></url>
+  <url><loc>https://nanuricoop.co.kr/mapo-care.html</loc><priority>0.9</priority></url>
+  <url><loc>https://nanuricoop.co.kr/35.html</loc><priority>0.8</priority></url>
+  <url><loc>https://nanuricoop.co.kr/36.html</loc><priority>0.8</priority></url>
+  <url><loc>https://nanuricoop.co.kr/online-program.html</loc><priority>0.8</priority></url>
+  <url><loc>https://nanuricoop.co.kr/faq.html</loc><priority>0.7</priority></url>
+  <url><loc>https://nanuricoop.co.kr/ceo.html</loc><priority>0.5</priority></url>
+  <url><loc>https://nanuricoop.co.kr/vision.html</loc><priority>0.5</priority></url>
+  <url><loc>https://nanuricoop.co.kr/history.html</loc><priority>0.5</priority></url>
+  <url><loc>https://nanuricoop.co.kr/location.html</loc><priority>0.6</priority></url>
+  <url><loc>https://nanuricoop.co.kr/privacy-policy.html</loc><priority>0.3</priority></url>
   <!-- notice:start (관리자 페이지가 자동으로 관리하는 구간) -->
   <url><loc>https://nanuricoop.co.kr/notice.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://nanuricoop.co.kr/gallary.html</loc><changefreq>weekly</changefreq></url>

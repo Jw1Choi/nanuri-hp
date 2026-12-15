@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://htuglobal.com/sitemap.xml
+Sitemap: https://nanuricoop.co.kr/sitemap.xml
