@@ -5,6 +5,18 @@
    - 이 파일 하나만 <script src="..."></script> 로 넣으면 동작합니다.
    ========================================================================= */
 (function () {
+  /* 방문 통계(Google 태그 관리자): head에 태그가 없는 페이지(관리자가 새로 만든 공지 등)에만 넣음 */
+  (function () {
+    var ID = 'GTM-PCT5HXNZ';
+    if (document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
+    (document.head || document.documentElement).appendChild(s);
+  })();
 
 
   /* =======================================================================
